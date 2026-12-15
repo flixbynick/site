@@ -1,0 +1,168 @@
+#!/usr/bin/env node
+/*
+ * FlixByNick static site build. Zero dependencies — needs only Node 18+.
+ *
+ *   src/pages/*.html     one file per page (front matter + body)
+ *   src/partials/*.html  shared pieces, included with {{> name}}
+ *   src/css/*.css        concatenated in filename order -> dist/assets/site.css
+ *   src/js/*.js          copied -> dist/assets/js/
+ *   src/data/*.json      content data (portfolio)
+ *   public/              copied as-is -> dist/
+ *   site.config.json     business details, pixel id, form endpoint
+ *
+ * Template syntax (deliberately tiny):
+ *   {{> partial}}          include src/partials/partial.html
+ *   {{#if key}}…{{/if}}    keep block only if key is truthy (no nesting)
+ *   {{key}}                HTML-escaped value     {{{key}}}  raw value
+ */
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+
+const ROOT = path.resolve(__dirname, '..');
+const SRC = path.join(ROOT, 'src');
+const DIST = path.join(ROOT, 'dist');
+const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
+
+const config = JSON.parse(read('site.config.json'));
+const portfolio = JSON.parse(read('src/data/portfolio.json'));
+
+const esc = (s) => String(s)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const get = (ctx, key) => key.split('.').reduce((o, k) => (o == null ? undefined : o[k]), ctx);
+
+function render(tpl, ctx, depth = 0) {
+  if (depth > 10) throw new Error('Partial include depth exceeded (circular include?)');
+  tpl = tpl.replace(/\{\{>\s*([\w-]+)\s*\}\}/g, (_, name) =>
+    render(read(`src/partials/${name}.html`), ctx, depth + 1));
+  tpl = tpl.replace(/\{\{#if\s+([\w.]+)\s*\}\}([\s\S]*?)\{\{\/if\}\}/g,
+    (_, key, body) => (get(ctx, key) ? body : ''));
+  tpl = tpl.replace(/\{\{\{\s*([\w.]+)\s*\}\}\}/g, (_, key) => String(get(ctx, key) ?? ''));
+  tpl = tpl.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (_, key) => esc(get(ctx, key) ?? ''));
+  return tpl;
+}
+
+function parsePage(src) {
+  const m = src.match(/^---\n([\s\S]*?)\n---\n?/);
+  const meta = {};
+  if (m) {
+    for (const line of m[1].split('\n')) {
+      const i = line.indexOf(':');
+      if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim();
+    }
+  }
+  return { meta, body: m ? src.slice(m[0].length) : src };
+}
+
+/* ---------- portfolio rendering ---------- */
+const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" width="28" height="28"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
+
+function mediaHtml(item) {
+  const ratio = item.aspect === 'vertical' ? 'ratio-vertical' : 'ratio-wide';
+  const label = esc(item.title);
+  if (item.placeholder || (!item.src && !item.embedUrl && !item.image)) {
+    return `<div class="media ${ratio} media--placeholder"><span class="media__play">${PLAY_ICON}</span><span class="media__note">Video coming soon</span></div>`;
+  }
+  if (item.type === 'embed' && item.embedUrl) {
+    const poster = item.poster ? `<img src="${esc(item.poster)}" alt="" loading="lazy" decoding="async">` : '';
+    return `<button type="button" class="media ${ratio} media--embed" data-embed="${esc(item.embedUrl)}" aria-label="Play video: ${label}">${poster}<span class="media__play">${PLAY_ICON}</span></button>`;
+  }
+  if (item.type === 'image' && item.image) {
+    return `<div class="media ${ratio}"><img src="${esc(item.image)}" alt="${esc(item.alt || item.title)}" loading="lazy" decoding="async"></div>`;
+  }
+  const poster = item.poster ? ` poster="${esc(item.poster)}"` : '';
+  return `<div class="media ${ratio}"><video controls playsinline preload="none"${poster} aria-label="${label}"><source src="${esc(item.src)}" type="video/mp4"></video></div>`;
+}
+
+function cardHtml(item) {
+  const client = item.client ? `<p class="work-card__client">${esc(item.client)}</p>` : '';
+  const desc = item.description ? `<p class="work-card__desc">${esc(item.description)}</p>` : '';
+  return `<article class="work-card" data-category="${esc(item.category)}">
+  ${mediaHtml(item)}
+  <div class="work-card__body"><p class="eyebrow">${esc(categoryLabel(item.category))}</p><h3 class="work-card__title">${esc(item.title)}</h3>${client}${desc}</div>
+</article>`;
+}
+
+const CATEGORIES = { reels: 'Short-form reels', brand: 'Brand video', ads: 'Ad creative', events: 'Events' };
+const categoryLabel = (c) => CATEGORIES[c] || c;
+
+function filtersHtml(items) {
+  const used = [...new Set(items.map((i) => i.category))];
+  const btn = (val, text, pressed) =>
+    `<button type="button" class="chip" data-filter="${esc(val)}" aria-pressed="${pressed}">${esc(text)}</button>`;
+  return [btn('all', 'All work', true), ...used.map((c) => btn(c, categoryLabel(c), false))].join('\n');
+}
+
+/* ---------- build ---------- */
+function copyDir(from, to) {
+  if (!fs.existsSync(from)) return;
+  fs.mkdirSync(to, { recursive: true });
+  for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
+    const a = path.join(from, entry.name), b = path.join(to, entry.name);
+    entry.isDirectory() ? copyDir(a, b) : fs.copyFileSync(a, b);
+  }
+}
+
+function minifyCss(css) {
+  return css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ')
+    .replace(/\s*([{};,>])\s*/g, '$1').replace(/;}/g, '}').trim();
+}
+
+fs.rmSync(DIST, { recursive: true, force: true });
+fs.mkdirSync(path.join(DIST, 'assets/js'), { recursive: true });
+copyDir(path.join(ROOT, 'public'), DIST);
+
+const cssFiles = fs.readdirSync(path.join(SRC, 'css')).filter((f) => f.endsWith('.css')).sort();
+const css = minifyCss(cssFiles.map((f) => read(`src/css/${f}`)).join('\n'));
+fs.writeFileSync(path.join(DIST, 'assets/site.css'), css);
+const cssVersion = crypto.createHash('md5').update(css).digest('hex').slice(0, 8);
+
+const jsVersions = {};
+for (const f of fs.readdirSync(path.join(SRC, 'js')).filter((f) => f.endsWith('.js'))) {
+  const js = read(`src/js/${f}`);
+  fs.writeFileSync(path.join(DIST, 'assets/js', f), js);
+  jsVersions[f.replace(/\.js$/, '')] = crypto.createHash('md5').update(js).digest('hex').slice(0, 8);
+}
+
+const featured = portfolio.filter((i) => i.featured).slice(0, 3);
+const pages = fs.readdirSync(path.join(SRC, 'pages')).filter((f) => f.endsWith('.html'));
+const sitemap = [];
+const warnings = [];
+
+for (const file of pages) {
+  const { meta, body } = parsePage(read(`src/pages/${file}`));
+  const slug = file.replace(/\.html$/, '');
+  const scripts = ['site', ...(meta.scripts ? meta.scripts.split(',').map((s) => s.trim()).filter(Boolean) : [])];
+  for (const s of scripts) if (!jsVersions[s]) throw new Error(`${file}: script "${s}" not found in src/js/`);
+  const ctx = {
+    ...config,
+    year: new Date().getFullYear(),
+    page: { ...meta, slug, file, canonical: config.siteUrl ? `${config.siteUrl.replace(/\/$/, '')}/${slug === 'index' ? '' : file}` : '' },
+    nav: { [slug]: ' aria-current="page"' },
+    cssHref: `assets/site.css?v=${cssVersion}`,
+    scriptTags: scripts.map((s) => `<script src="assets/js/${s}.js?v=${jsVersions[s]}" defer></script>`).join('\n'),
+    portfolioGrid: portfolio.map(cardHtml).join('\n'),
+    portfolioFilters: filtersHtml(portfolio),
+    featuredGrid: featured.map(cardHtml).join('\n'),
+    ogImage: config.siteUrl ? `${config.siteUrl.replace(/\/$/, '')}/images/og-image.jpg` : 'images/og-image.jpg',
+  };
+  const html = render(read('src/partials/layout.html'), { ...ctx, content: render(body, ctx) });
+  fs.writeFileSync(path.join(DIST, file), html);
+  if (meta.noindex !== 'true' && config.siteUrl) sitemap.push(ctx.page.canonical);
+  const leftover = html.match(/\{\{[^}]*\}\}/);
+  if (leftover) warnings.push(`${file}: unrendered template tag ${leftover[0]}`);
+}
+
+if (config.siteUrl) {
+  fs.writeFileSync(path.join(DIST, 'sitemap.xml'),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map((u) => `  <url><loc>${esc(u)}</loc></url>`).join('\n')}\n</urlset>\n`);
+}
+fs.writeFileSync(path.join(DIST, 'robots.txt'),
+  `User-agent: *\nAllow: /\n${config.siteUrl ? `Sitemap: ${config.siteUrl.replace(/\/$/, '')}/sitemap.xml\n` : ''}`);
+
+for (const [key, why] of [['siteUrl', 'canonical URLs + sitemap'], ['email', 'contact details'], ['formEndpoint', 'contact form will not submit'], ['metaPixelId', 'no Meta Pixel / Lead tracking']]) {
+  if (!config[key]) warnings.push(`site.config.json "${key}" is empty — ${why}`);
+}
+console.log(`Built ${pages.length} pages -> dist/ (css ${(css.length / 1024).toFixed(1)} KB)`);
+warnings.forEach((w) => console.warn('  ! ' + w));

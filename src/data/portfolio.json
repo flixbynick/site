@@ -1,0 +1,8 @@
+[
+  { "title": "Signature menu reel", "category": "reels", "aspect": "vertical", "featured": true, "placeholder": true },
+  { "title": "Grand opening promo", "category": "ads", "aspect": "vertical", "featured": true, "placeholder": true },
+  { "title": "Meet the owner", "category": "brand", "aspect": "vertical", "featured": true, "placeholder": true },
+  { "title": "Behind the counter", "category": "reels", "aspect": "vertical", "placeholder": true },
+  { "title": "Seasonal offer ad", "category": "ads", "aspect": "vertical", "placeholder": true },
+  { "title": "Brand story", "category": "brand", "aspect": "wide", "placeholder": true }
+]

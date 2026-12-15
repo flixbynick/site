@@ -1,0 +1,34 @@
+/* Loaded on every page: mobile nav + ad attribution capture. */
+(function () {
+  // Mobile nav toggle
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.getElementById('site-nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      var open = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      nav.classList.toggle('is-open', open);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) { toggle.click(); toggle.focus(); }
+    });
+  }
+
+  // Attribution: remember where a visitor came from (Meta ad, UTM links) for 30 days,
+  // so a lead who lands on Home and later fills the Contact form still carries the ad data.
+  var KEY = 'fbn_attribution';
+  var TTL = 30 * 24 * 60 * 60 * 1000;
+  var FIELDS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'];
+  try {
+    var params = new URLSearchParams(location.search);
+    var stored = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (stored && Date.now() - stored.ts > TTL) stored = null;
+    var fresh = FIELDS.some(function (f) { return params.get(f); });
+    if (fresh || !stored) {
+      var data = { ts: Date.now(), landing_page: location.pathname + location.search, referrer: document.referrer || '' };
+      FIELDS.forEach(function (f) { if (params.get(f)) data[f] = params.get(f); });
+      localStorage.setItem(KEY, JSON.stringify(data));
+    }
+  } catch (e) { /* storage blocked — fine, form still works */ }
+})();

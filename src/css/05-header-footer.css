@@ -1,0 +1,37 @@
+/* Header */
+.site-header{position:sticky;top:0;z-index:50;background:var(--charcoal);border-bottom:1px solid rgba(255,255,255,.06)}
+.site-header__inner{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:1rem}
+.brand img{height:52px;width:auto}
+.site-nav ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:.25rem}
+.site-nav a:not(.btn){display:inline-flex;align-items:center;min-height:44px;padding:.4rem .9rem;color:var(--white);text-decoration:none;font-weight:500;border-radius:999px}
+.site-nav a:not(.btn):hover{color:var(--cyan)}
+.site-nav a[aria-current="page"]:not(.btn){color:var(--cyan)}
+.site-nav li:last-child{margin-left:.75rem}
+.nav-toggle{display:none;width:48px;height:48px;border:0;background:transparent;border-radius:12px;cursor:pointer;position:relative}
+.nav-toggle__bar{position:absolute;left:13px;right:13px;height:2px;background:var(--white);border-radius:2px;transition:transform .2s ease}
+.nav-toggle__bar:first-child{top:19px}
+.nav-toggle__bar:last-child{top:27px}
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:first-child{transform:translateY(4px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:last-child{transform:translateY(-4px) rotate(-45deg)}
+@media (max-width:760px){
+  .nav-toggle{display:block}
+  .site-nav{position:absolute;top:100%;left:0;right:0;background:var(--charcoal);border-bottom:1px solid rgba(255,255,255,.08);padding:.5rem clamp(1.25rem,4vw,2.5rem) 1.5rem;display:none}
+  .site-nav.is-open{display:block}
+  .site-nav ul{flex-direction:column;align-items:stretch;gap:.25rem}
+  .site-nav a:not(.btn){font-size:1.1rem;padding:.75rem 0}
+  .site-nav li:last-child{margin:.75rem 0 0}
+  .site-nav .btn{width:100%}
+}
+
+/* Footer */
+.site-footer{background:var(--charcoal-2);color:var(--on-dark-muted);padding-block:var(--space-l) var(--space-m);font-size:var(--step--1)}
+.site-footer a{color:var(--white);text-decoration:none}
+.site-footer a:hover{color:var(--cyan)}
+.site-footer__inner{display:grid;gap:var(--space-l);grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));align-items:start}
+.site-footer__brand img{width:84px;height:auto;margin-bottom:1rem}
+.site-footer__brand p{max-width:300px}
+.site-footer__links{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.site-footer__contact p{margin:0 0 .5rem}
+.site-footer__social{display:flex;gap:1rem}
+.site-footer__legal{margin-top:var(--space-l)}
+.site-footer__legal p{padding-top:var(--space-m);border-top:1px solid rgba(255,255,255,.08)}

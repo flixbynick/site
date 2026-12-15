@@ -1,0 +1,11 @@
+{
+  "name": "flixbynick-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FlixByNick marketing website — static, zero-dependency build.",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "dev": "node scripts/build.js && node scripts/serve.js",
+    "serve": "node scripts/serve.js"
+  }
+}

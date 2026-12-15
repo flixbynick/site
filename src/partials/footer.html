@@ -1,0 +1,26 @@
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">
+      <img src="images/logo-wordmark.webp" width="84" height="60" alt="{{businessName}}" loading="lazy">
+      <p>{{tagline}}.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="site-footer__links">
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+      </ul>
+    </nav>
+    <div class="site-footer__contact">
+      <p>Serving {{serviceArea}}</p>
+      {{#if email}}<p><a href="mailto:{{email}}">{{email}}</a></p>{{/if}}
+      {{#if phone}}<p><a href="tel:{{phoneHref}}">{{phone}}</a></p>{{/if}}
+      <p class="site-footer__social">
+        {{#if instagramUrl}}<a href="{{instagramUrl}}" rel="noopener" target="_blank">Instagram</a>{{/if}}
+        {{#if facebookUrl}}<a href="{{facebookUrl}}" rel="noopener" target="_blank">Facebook</a>{{/if}}
+      </p>
+    </div>
+  </div>
+  <div class="container site-footer__legal"><p>© {{year}} {{businessName}}. All rights reserved.</p></div>
+</footer>
