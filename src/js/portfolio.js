@@ -28,3 +28,19 @@
     btn.replaceWith(wrap);
   });
 })();
+
+/* Instagram embeds report their content height with postMessage; size each iframe to fit. */
+(function () {
+  window.addEventListener('message', function (e) {
+    if (e.origin !== 'https://www.instagram.com') return;
+    var msg;
+    try { msg = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (err) { return; }
+    if (!msg || msg.type !== 'MEASURE' || !msg.details || !msg.details.height) return;
+    document.querySelectorAll('.ratio-instagram iframe').forEach(function (frame) {
+      if (frame.contentWindow !== e.source) return;
+      var box = frame.parentNode;
+      box.style.paddingBottom = '0';
+      box.style.height = Math.ceil(msg.details.height) + 'px';
+    });
+  });
+})();

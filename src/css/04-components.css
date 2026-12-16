@@ -76,3 +76,10 @@ fieldset.field{border:0;margin:0;padding:0}
 
 /* Placeholder copy marker — remove .todo once real content is in */
 .todo{outline:2px dashed var(--pink);outline-offset:4px;border-radius:4px}
+
+/* Instagram embeds: fallback size until Instagram reports the real height (portfolio.js) */
+.ratio-instagram{height:0;padding-bottom:calc(125% + 210px);background:var(--white);border:1px solid var(--line)}
+.ratio-instagram iframe{background:var(--white)}
+.ig-follow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-m);margin-top:var(--space-l);padding:var(--space-m);border:1px solid var(--line);border-radius:var(--radius);background:var(--mist)}
+.ig-follow h2{font-size:var(--step-1);margin:0 0 .25rem}
+.ig-follow p{color:var(--slate);margin:0}

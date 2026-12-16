@@ -19,6 +19,12 @@ scripts: portfolio
     <div class="work-grid">
 {{{portfolioGrid}}}
     </div>
+    {{#if instagramUrl}}
+    <div class="ig-follow">
+      <div><h2>See the latest on Instagram</h2><p>New reels and behind-the-scenes clips go up on {{instagramHandle}} first.</p></div>
+      <a class="btn btn--primary" href="{{instagramUrl}}" target="_blank" rel="noopener">Follow {{instagramHandle}}</a>
+    </div>
+    {{/if}}
   </div>
 </section>
 

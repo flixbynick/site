@@ -11,8 +11,8 @@ npm run build   # src/ + public/ -> dist/   (node scripts/build.js)
 npm run dev     # build, then preview at http://localhost:8080
 ```
 
-Requires Node 18+. Deploy the **`dist/`** folder to any static host (Netlify, Cloudflare Pages,
-Vercel, GitHub Pages). `dist/` is generated: never edit it by hand, it's wiped on every build.
+Requires Node 18+. Hosted on **Netlify** (repo `flixbynick/site`, branch `main` auto-deploys;
+build settings and cache headers in `netlify.toml`). Live domain: https://flixbynick.com `dist/` is generated: never edit it by hand, it's wiped on every build.
 The build prints warnings for anything still missing in `site.config.json`.
 
 ## Folder structure
@@ -22,6 +22,7 @@ flixbynick-site/
 ├── CLAUDE.md                 ← this file
 ├── site.config.json          ← business details, Meta Pixel ID, form endpoint (edit first!)
 ├── package.json              ← npm scripts only, no dependencies
+├── netlify.toml              ← Netlify build command, publish dir, cache headers
 ├── scripts/
 │   ├── build.js              ← the build: templating, CSS bundle, sitemap, robots.txt
 │   └── serve.js              ← local preview server for dist/
@@ -90,11 +91,13 @@ Links are relative (`about.html`), so the site works on any host or sub-folder.
 
 | Key | Purpose |
 |---|---|
-| `siteUrl` | e.g. `https://www.yourdomain.com`; enables canonical tags, absolute OG image and `sitemap.xml` |
-| `email`, `phone`, `phoneHref` | Shown in footer/contact when filled. `phoneHref` = `+15415551234` format |
-| `instagramUrl`, `facebookUrl` | Footer social links when filled |
-| `metaPixelId` | Meta Pixel ID (Events Manager). Empty = no pixel code at all |
-| `formEndpoint` | URL the contact form POSTs to (see below). Empty = form shows "not connected" |
+| `siteUrl` | `https://flixbynick.com`; canonical tags (clean URLs like `/about`), og:url, absolute OG image, `sitemap.xml` |
+| `serviceArea`, `areaServed` | Shown on the site / used in LocalBusiness structured data |
+| `services` | Used in structured data (`knowsAbout`) |
+| `email`, `phone`, `phoneHref` | Shown in footer/contact. `phoneHref` = `+19168244276` format |
+| `instagramUrl`, `instagramHandle`, `facebookUrl` | Footer links + portfolio "Follow" banner |
+| `metaPixelId` | Meta Pixel (dataset) ID from Events Manager. Empty = no pixel code at all |
+| `formEndpoint` | `"netlify"` = Netlify Forms (current). Or any URL to POST to instead (Formspree, Zapier, CRM webhook) |
 
 ## Contact form + Meta Ads lead pipeline
 
@@ -104,12 +107,19 @@ Point Meta ad traffic at `contact.html` with UTM tags, e.g.
 
 Flow:
 1. `site.js` saves `utm_*`, `fbclid`, landing page and referrer to localStorage (30 days) on any page.
-2. `contact-form.js` validates, then POSTs **multipart form data** to `formEndpoint` with fields:
+2. `contact-form.js` validates, copies attribution into the form's hidden inputs, then submits.
+   With `formEndpoint: "netlify"` it sends a URL-encoded POST to `/` (Netlify Forms, form name **`lead`**);
+   otherwise multipart form data to the URL. Fields:
    `name, business, email, phone, industry, city, services, budget, timeline, goal,
    preferred_contact, consent, event_id, submitted_at, utm_source, utm_medium, utm_campaign,
    utm_content, utm_term, fbclid, landing_page, referrer`.
-   Works with Formspree, Basin, Zapier/Make webhooks, GoHighLevel/HubSpot form webhooks, etc.
-   Any 2xx response counts as success.
+   Any 2xx response counts as success. Without JavaScript the form still posts natively to Netlify
+   and lands on `thank-you.html` (the form's `action`).
+   **Netlify Forms rules:** Netlify only stores fields that exist in the built HTML form, so every
+   field (including the hidden attribution inputs at the top of `lead-form.html`) must stay in that
+   partial. Keep `name="lead"`, `data-netlify="true"`, the `form-name` hidden input and
+   `netlify-honeypot="company_website"`. Submissions: Netlify → project → Forms. Email alerts:
+   Project configuration → Notifications → Emails and webhooks → Form submission notifications.
 3. On success → `thank-you.html`, where `lead.js` fires `fbq('track','Lead', {}, {eventID})`.
    The Lead event fires only after a real submission (not on refresh or a direct visit). Use the
    thank-you page URL or the Lead event as the conversion for Meta campaign optimization.
@@ -132,7 +142,8 @@ Edit `src/data/portfolio.json`. Each item:
   "featured": true,                    // first 3 featured items show on the home page
   "client": "Business name",           // optional
   "description": "One line on the goal or result", // optional, only real results
-  "type": "video",                     // video | embed | image
+  "type": "video",                     // video | embed | image | instagram
+  "url": "https://www.instagram.com/reel/CODE/", // type instagram: link to the reel/post (Share → Copy link)
   "src": "videos/menu-reel.mp4",       // type video: file in public/videos/
   "poster": "images/menu-reel.webp",   // still frame shown before play (recommended)
   "embedUrl": "https://www.youtube-nocookie.com/embed/VIDEO_ID", // type embed (YouTube/Vimeo player URL)
@@ -140,17 +151,29 @@ Edit `src/data/portfolio.json`. Each item:
 }
 ```
 
-Remove `"placeholder": true` from an item once it has real media. Filter chips are
+Remove `"placeholder": true` from an item once it has real media.
+
+**Instagram** items render Instagram's official embed iframe (`/reel/CODE/embed/`), lazy-loaded
+when scrolled near. No API key or token needed. The reel must be public. `portfolio.js` listens
+for Instagram's height message and sizes each embed to fit (fallback size in `.ratio-instagram`).
+A *live auto-updating feed* is not built in: it needs Instagram's API (Business/Creator account +
+expiring token) or a widget service such as Behold or LightWidget; embed individual reels instead. Filter chips are
 generated automatically from the categories in use.
 
 Performance rules for media: MP4s are `preload="none"` (nothing downloads until play).
 Keep each under ~8 MB (H.264, 1080×1920, ~4–6 Mbps), and always add a WebP poster (~100 KB).
 Long videos belong on YouTube/Vimeo via `embed`, which loads the player only on click.
 
+## Local SEO
+- Home page outputs `ProfessionalService` JSON-LD (built by `localBusinessJsonLd()` in build.js from
+  site.config.json). Keep name/phone/email identical to the Google Business Profile (NAP consistency).
+- Page `title`/`description` front matter should name the service + "Eugene"/"Springfield".
+- `sitemap.xml` + `robots.txt` are generated; submit `https://flixbynick.com/sitemap.xml` in Google Search Console.
+- Future: one page per service × city (e.g. "Restaurant video marketing in Eugene") once services are defined.
+
 ## Placeholders still to fill
-- `site.config.json`: siteUrl, email, phone, social links, metaPixelId, formEndpoint
-- `src/pages/about.html`: story paragraphs (wrapped in `.todo`, which draws a pink dashed outline;
-  remove the class when done) and photo (`images/nick.webp`, 4:5; replace the `.photo-slot` div
+- `site.config.json`: metaPixelId (facebookUrl optional)
+- `src/pages/about.html`: photo (`images/nick.webp`, 4:5; replace the `.photo-slot` div
   with the commented `<img>` markup)
 - `src/data/portfolio.json`: real projects
 - `src/pages/privacy.html`: review the starter policy, then remove its `.todo` line

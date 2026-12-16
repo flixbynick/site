@@ -1,13 +1,25 @@
 {
   "businessName": "FlixByNick",
   "tagline": "Social media videography, marketing & Meta Ads for Eugene–Springfield businesses",
-  "siteUrl": "",
+  "siteUrl": "https://flixbynick.com",
   "serviceArea": "Eugene–Springfield, Oregon",
-  "email": "",
-  "phone": "",
-  "phoneHref": "",
-  "instagramUrl": "",
+  "areaServed": [
+    "Eugene",
+    "Springfield",
+    "Lane County"
+  ],
+  "services": [
+    "Social media videography",
+    "Social media marketing",
+    "Meta Ads (Facebook & Instagram advertising)",
+    "Video production"
+  ],
+  "email": "flixbynick@gmail.com",
+  "phone": "(916) 824-4276",
+  "phoneHref": "+19168244276",
+  "instagramUrl": "https://www.instagram.com/flixbynick_/",
+  "instagramHandle": "@flixbynick_",
   "facebookUrl": "",
   "metaPixelId": "",
-  "formEndpoint": ""
+  "formEndpoint": "netlify"
 }

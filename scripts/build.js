@@ -61,8 +61,14 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" width="28" height
 function mediaHtml(item) {
   const ratio = item.aspect === 'vertical' ? 'ratio-vertical' : 'ratio-wide';
   const label = esc(item.title);
-  if (item.placeholder || (!item.src && !item.embedUrl && !item.image)) {
+  if (item.placeholder || (!item.src && !item.embedUrl && !item.image && !item.url)) {
     return `<div class="media ${ratio} media--placeholder"><span class="media__play">${PLAY_ICON}</span><span class="media__note">Video coming soon</span></div>`;
+  }
+  if (item.type === 'instagram' && item.url) {
+    const m = String(item.url).match(/^https:\/\/(?:www\.)?instagram\.com\/(?:[\w.]+\/)?(reels?|p|tv)\/([\w-]+)/);
+    if (!m) throw new Error(`portfolio.json: "${item.title}" has an Instagram url that isn't a post/reel link: ${item.url}`);
+    const kind = m[1] === 'reels' ? 'reel' : m[1];
+    return `<div class="media ratio-instagram"><iframe src="https://www.instagram.com/${kind}/${m[2]}/embed/" title="${label} on Instagram" loading="lazy" scrolling="no" allowtransparency="true"></iframe></div>`;
   }
   if (item.type === 'embed' && item.embedUrl) {
     const poster = item.poster ? `<img src="${esc(item.poster)}" alt="" loading="lazy" decoding="async">` : '';
@@ -92,6 +98,28 @@ function filtersHtml(items) {
   const btn = (val, text, pressed) =>
     `<button type="button" class="chip" data-filter="${esc(val)}" aria-pressed="${pressed}">${esc(text)}</button>`;
   return [btn('all', 'All work', true), ...used.map((c) => btn(c, categoryLabel(c), false))].join('\n');
+}
+
+/* ---------- local SEO: LocalBusiness structured data (home page) ---------- */
+function localBusinessJsonLd() {
+  const base = (config.siteUrl || '').replace(/\/$/, '');
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    name: config.businessName,
+    description: config.tagline,
+    url: base || undefined,
+    logo: base ? `${base}/images/logo-square.webp` : undefined,
+    image: base ? `${base}/images/og-image.jpg` : undefined,
+    email: config.email || undefined,
+    telephone: config.phoneHref || undefined,
+    address: { '@type': 'PostalAddress', addressLocality: 'Eugene', addressRegion: 'OR', addressCountry: 'US' },
+    areaServed: (config.areaServed || []).map((name) => ({ '@type': 'Place', name })),
+    knowsAbout: config.services || undefined,
+    sameAs: [config.instagramUrl, config.facebookUrl].filter(Boolean),
+  };
+  // '<' escaped so the JSON can never close the <script> tag
+  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 }
 
 /* ---------- build ---------- */
@@ -138,13 +166,14 @@ for (const file of pages) {
   const ctx = {
     ...config,
     year: new Date().getFullYear(),
-    page: { ...meta, slug, file, canonical: config.siteUrl ? `${config.siteUrl.replace(/\/$/, '')}/${slug === 'index' ? '' : file}` : '' },
+    page: { ...meta, slug, file, canonical: config.siteUrl ? `${config.siteUrl.replace(/\/$/, '')}/${slug === 'index' ? '' : slug}` : '' },
     nav: { [slug]: ' aria-current="page"' },
     cssHref: `assets/site.css?v=${cssVersion}`,
     scriptTags: scripts.map((s) => `<script src="assets/js/${s}.js?v=${jsVersions[s]}" defer></script>`).join('\n'),
     portfolioGrid: portfolio.map(cardHtml).join('\n'),
     portfolioFilters: filtersHtml(portfolio),
     featuredGrid: featured.map(cardHtml).join('\n'),
+    jsonLd: slug === 'index' ? localBusinessJsonLd() : '',
     ogImage: config.siteUrl ? `${config.siteUrl.replace(/\/$/, '')}/images/og-image.jpg` : 'images/og-image.jpg',
   };
   const html = render(read('src/partials/layout.html'), { ...ctx, content: render(body, ctx) });
@@ -161,7 +190,7 @@ if (config.siteUrl) {
 fs.writeFileSync(path.join(DIST, 'robots.txt'),
   `User-agent: *\nAllow: /\n${config.siteUrl ? `Sitemap: ${config.siteUrl.replace(/\/$/, '')}/sitemap.xml\n` : ''}`);
 
-for (const [key, why] of [['siteUrl', 'canonical URLs + sitemap'], ['email', 'contact details'], ['formEndpoint', 'contact form will not submit'], ['metaPixelId', 'no Meta Pixel / Lead tracking']]) {
+for (const [key, why] of [['siteUrl', 'canonical URLs + sitemap'], ['email', 'contact details'], ['formEndpoint', 'contact form will not submit (use "netlify" for Netlify Forms)'], ['metaPixelId', 'no Meta Pixel / Lead tracking']]) {
   if (!config[key]) warnings.push(`site.config.json "${key}" is empty — ${why}`);
 }
 console.log(`Built ${pages.length} pages -> dist/ (css ${(css.length / 1024).toFixed(1)} KB)`);
