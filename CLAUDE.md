@@ -15,6 +15,16 @@ Requires Node 18+. Hosted on **Netlify** (repo `flixbynick/site`, branch `main` 
 build settings and cache headers in `netlify.toml`). Live domain: https://flixbynick.com `dist/` is generated: never edit it by hand, it's wiped on every build.
 The build prints warnings for anything still missing in `site.config.json`.
 
+## Change workflow: preview first, then publish
+1. Work on the **`draft`** branch, never directly on `main`. Pushing `draft` is safe: Netlify
+   only publishes `main`.
+2. After each change: `npm run build`, then update the private **preview artifact**
+   "FlixByNick website preview" (claude.ai, slug `1bd337b6-032c-41e0-aeac-871d6a71d71c`) with every
+   file in `dist/` (replace mode; skip robots.txt and sitemap.xml). Nick reviews it there.
+   In the preview, the contact form can't submit (Netlify Forms only works on Netlify) and the
+   Meta Pixel doesn't load.
+3. Only when Nick approves: merge `draft` into `main` and push `main`, which goes live on Netlify.
+
 ## Folder structure
 
 ```
