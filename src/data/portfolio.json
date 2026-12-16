@@ -1,8 +1,58 @@
 [
-  { "title": "Signature menu reel", "category": "reels", "aspect": "vertical", "featured": true, "placeholder": true },
-  { "title": "Grand opening promo", "category": "ads", "aspect": "vertical", "featured": true, "placeholder": true },
-  { "title": "Meet the owner", "category": "brand", "aspect": "vertical", "featured": true, "placeholder": true },
-  { "title": "Behind the counter", "category": "reels", "aspect": "vertical", "placeholder": true },
-  { "title": "Seasonal offer ad", "category": "ads", "aspect": "vertical", "placeholder": true },
-  { "title": "Brand story", "category": "brand", "aspect": "wide", "placeholder": true }
+  {
+    "title": "Reel 1 (title to come)",
+    "category": "reels",
+    "aspect": "vertical",
+    "featured": true,
+    "type": "instagram",
+    "url": "https://www.instagram.com/p/DdSYelyhqfM/"
+  },
+  {
+    "title": "Reel 2 (title to come)",
+    "category": "reels",
+    "aspect": "vertical",
+    "featured": true,
+    "type": "instagram",
+    "url": "https://www.instagram.com/p/Dfz2ANfBvSA/"
+  },
+  {
+    "title": "Reel 3 (title to come)",
+    "category": "reels",
+    "aspect": "vertical",
+    "featured": true,
+    "type": "instagram",
+    "url": "https://www.instagram.com/p/Decef-tvF-4/"
+  },
+  {
+    "title": "Reel 4 (title to come)",
+    "category": "reels",
+    "aspect": "vertical",
+    "featured": false,
+    "type": "instagram",
+    "url": "https://www.instagram.com/p/DeH2ySHPm0w/"
+  },
+  {
+    "title": "Reel 5 (title to come)",
+    "category": "reels",
+    "aspect": "vertical",
+    "featured": false,
+    "type": "instagram",
+    "url": "https://www.instagram.com/p/DdKELfyBAa7/"
+  },
+  {
+    "title": "Reel 6 (title to come)",
+    "category": "reels",
+    "aspect": "vertical",
+    "featured": false,
+    "type": "instagram",
+    "url": "https://www.instagram.com/p/DctXgydBD3a/"
+  },
+  {
+    "title": "Reel 7 (title to come)",
+    "category": "reels",
+    "aspect": "vertical",
+    "featured": false,
+    "type": "instagram",
+    "url": "https://www.instagram.com/p/DchVYfbPxWX/"
+  }
 ]
