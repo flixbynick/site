@@ -162,7 +162,7 @@ const warnings = [];
 for (const file of pages) {
   const { meta, body } = parsePage(read(`src/pages/${file}`));
   const slug = file.replace(/\.html$/, '');
-  const scripts = ['site', ...(meta.scripts ? meta.scripts.split(',').map((s) => s.trim()).filter(Boolean) : [])];
+  const scripts = ['site', 'motion', ...(meta.scripts ? meta.scripts.split(',').map((s) => s.trim()).filter(Boolean) : [])];
   for (const s of scripts) if (!jsVersions[s]) throw new Error(`${file}: script "${s}" not found in src/js/`);
   const ctx = {
     ...config,

@@ -50,9 +50,12 @@ flixbynick-site/
 │   │   ├── 03-layout.css     ← container, sections, grids
 │   │   ├── 04-components.css ← buttons, cards, steps, chips, media, forms
 │   │   ├── 05-header-footer.css
-│   │   └── 06-pages.css      ← page-specific sections (hero, contact layout, …)
+│   │   ├── 06-pages.css      ← page-specific sections (hero, contact layout, …)
+│   │   └── 07-motion-depth.css ← redesign layer: spring easing, shadows, 3D tilt, extruded text,
+│   │                            floating header, hero phone stage, ticker, CTA card, scroll reveal
 │   ├── js/                   ← copied to dist/assets/js/, loaded with defer
 │   │   ├── site.js           ← every page: mobile nav + ad attribution (UTM/fbclid) capture
+│   │   ├── motion.js         ← every page: scroll reveals, [data-tilt] 3D pointer tilt, header shadow
 │   │   ├── contact-form.js   ← contact page: validation, submit, redirect to thank-you
 │   │   ├── lead.js           ← thank-you page: fires fbq('track','Lead') once
 │   │   └── portfolio.js      ← portfolio: category filter + click-to-load embeds
@@ -178,9 +181,21 @@ Long videos belong on YouTube/Vimeo via `embed`, which loads the player only on 
   with the commented `<img>` markup)
 - `src/data/portfolio.json`: real projects
 - `src/pages/privacy.html`: review the starter policy, then remove its `.todo` line
-- Hero reel: in `index.html` `.hero__visual`, replace the logo `<img>` with
+- Hero reel: in `index.html` `.phone__screen`, replace the logo `<img>` with
   `<video autoplay muted loop playsinline preload="metadata" poster="images/hero.webp"><source src="videos/hero.mp4" type="video/mp4"></video>`
   (keep it under ~3 MB, 6–10 s)
+
+## Motion + 3D (07-motion-depth.css, motion.js)
+- Easing tokens: `--ease-spring` (bouncy; CSS `linear()` spring with cubic-bezier fallback) and
+  `--ease-out`. Shadows: `--shadow-1/2/3`. Use these instead of new values.
+- `.text-3d` = cyan text with the logo's pink extrusion (one accent phrase per heading).
+- `data-tilt="N"` on any element → follows the pointer up to N degrees (desktop only); the element's
+  CSS must use `--rx`/`--ry` in its transform (see `.card`, `.cta-card`, `.hero__stage .phone`).
+- Scroll reveal is automatic for the selectors listed in `REVEAL` in motion.js; only elements
+  below the fold are animated, so nothing above the fold ever flashes or hides.
+- Everything respects `prefers-reduced-motion`; without JS the page is fully static and visible.
+- Home hero: `.hero__stage` (3D phone + floating chips). The phone screen shows the logo; swap in a
+  muted looping reel later (see "Hero reel"). Ticker band text lives in index.html.
 
 ## Design conventions
 - Colors only via the tokens in `01-tokens.css` (from the brand color chart). Cyan/pink are
