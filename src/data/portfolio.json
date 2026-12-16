@@ -1,58 +1,63 @@
 [
   {
-    "title": "Reel 1 (title to come)",
-    "category": "reels",
+    "title": "Meet Nick",
+    "category": "stories",
     "aspect": "vertical",
     "featured": true,
+    "description": "A quick hello from behind the camera.",
     "type": "instagram",
     "url": "https://www.instagram.com/p/DdSYelyhqfM/"
   },
   {
-    "title": "Reel 2 (title to come)",
-    "category": "reels",
+    "title": "Christmas light installation ad",
+    "category": "ads",
     "aspect": "vertical",
     "featured": true,
+    "client": "Gerard",
+    "description": "Gerard walks through his Christmas light process, step by step.",
     "type": "instagram",
     "url": "https://www.instagram.com/p/Dfz2ANfBvSA/"
   },
   {
-    "title": "Reel 3 (title to come)",
-    "category": "reels",
+    "title": "Local's Donuts promo",
+    "category": "ads",
     "aspect": "vertical",
     "featured": true,
-    "type": "instagram",
-    "url": "https://www.instagram.com/p/Decef-tvF-4/"
-  },
-  {
-    "title": "Reel 4 (title to come)",
-    "category": "reels",
-    "aspect": "vertical",
-    "featured": false,
-    "type": "instagram",
-    "url": "https://www.instagram.com/p/DeH2ySHPm0w/"
-  },
-  {
-    "title": "Reel 5 (title to come)",
-    "category": "reels",
-    "aspect": "vertical",
-    "featured": false,
-    "type": "instagram",
-    "url": "https://www.instagram.com/p/DdKELfyBAa7/"
-  },
-  {
-    "title": "Reel 6 (title to come)",
-    "category": "reels",
-    "aspect": "vertical",
-    "featured": false,
+    "client": "Local's Donuts",
+    "description": "A sweet, fast-paced promo made to get people through the door.",
     "type": "instagram",
     "url": "https://www.instagram.com/p/DctXgydBD3a/"
   },
   {
-    "title": "Reel 7 (title to come)",
-    "category": "reels",
+    "title": "Pediatric dentist promo",
+    "category": "ads",
     "aspect": "vertical",
-    "featured": false,
+    "description": "A friendly promo that helps parents get to know the practice.",
+    "type": "instagram",
+    "url": "https://www.instagram.com/p/DeH2ySHPm0w/"
+  },
+  {
+    "title": "Megan's CrossFit journey",
+    "category": "stories",
+    "aspect": "vertical",
+    "description": "Megan shares her CrossFit journey in her own words.",
     "type": "instagram",
     "url": "https://www.instagram.com/p/DchVYfbPxWX/"
+  },
+  {
+    "title": "Barbershop hype video",
+    "category": "ads",
+    "aspect": "vertical",
+    "description": "A funny, high-energy promo for a local barbershop.",
+    "type": "instagram",
+    "url": "https://www.instagram.com/p/DdKELfyBAa7/"
+  },
+  {
+    "title": "Basketball team interviews",
+    "category": "stories",
+    "aspect": "vertical",
+    "description": "Quick, fun interviews with a basketball team.",
+    "type": "instagram",
+    "url": "https://www.instagram.com/p/Decef-tvF-4/"
   }
 ]

@@ -151,7 +151,7 @@ Edit `src/data/portfolio.json`. Each item:
 ```json
 {
   "title": "Signature menu reel",
-  "category": "reels",                 // reels | brand | ads | events (labels in build.js CATEGORIES)
+  "category": "ads",                   // ads | stories | reels | brand | events (labels in build.js CATEGORIES)
   "aspect": "vertical",                // vertical (9:16) | wide (16:9, spans 2 columns on desktop)
   "featured": true,                    // first 3 featured items show on the home page
   "client": "Business name",           // optional

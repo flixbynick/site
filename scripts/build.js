@@ -90,7 +90,7 @@ function cardHtml(item) {
 </article>`;
 }
 
-const CATEGORIES = { reels: 'Short-form reels', brand: 'Brand video', ads: 'Ad creative', events: 'Events' };
+const CATEGORIES = { ads: 'Ads & promos', stories: 'Interviews & stories', reels: 'Short-form reels', brand: 'Brand video', events: 'Events' };
 const categoryLabel = (c) => CATEGORIES[c] || c;
 
 function filtersHtml(items) {
