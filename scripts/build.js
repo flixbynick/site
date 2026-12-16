@@ -107,6 +107,7 @@ function localBusinessJsonLd() {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
     name: config.businessName,
+    legalName: config.legalName || undefined,
     description: config.tagline,
     url: base || undefined,
     logo: base ? `${base}/images/logo-square.webp` : undefined,

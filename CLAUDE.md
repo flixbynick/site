@@ -92,6 +92,7 @@ Links are relative (`about.html`), so the site works on any host or sub-folder.
 | Key | Purpose |
 |---|---|
 | `siteUrl` | `https://flixbynick.com`; canonical tags (clean URLs like `/about`), og:url, absolute OG image, `sitemap.xml` |
+| `legalName` | "FlixByNick LLC": footer copyright + structured data. Match the Google Business Profile exactly |
 | `serviceArea`, `areaServed` | Shown on the site / used in LocalBusiness structured data |
 | `services` | Used in structured data (`knowsAbout`) |
 | `email`, `phone`, `phoneHref` | Shown in footer/contact. `phoneHref` = `+19168244276` format |
@@ -172,7 +173,7 @@ Long videos belong on YouTube/Vimeo via `embed`, which loads the player only on 
 - Future: one page per service × city (e.g. "Restaurant video marketing in Eugene") once services are defined.
 
 ## Placeholders still to fill
-- `site.config.json`: metaPixelId (facebookUrl optional)
+- `site.config.json`: facebookUrl (optional)
 - `src/pages/about.html`: photo (`images/nick.webp`, 4:5; replace the `.photo-slot` div
   with the commented `<img>` markup)
 - `src/data/portfolio.json`: real projects
