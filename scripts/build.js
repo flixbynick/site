@@ -154,10 +154,16 @@ for (const f of fs.readdirSync(path.join(SRC, 'js')).filter((f) => f.endsWith('.
   jsVersions[f.replace(/\.js$/, '')] = crypto.createHash('md5').update(js).digest('hex').slice(0, 8);
 }
 
+const warnings = [];
+const heroVideoPath = path.join(ROOT, 'public/videos/hero.mp4');
+const heroVideoVersion = fs.existsSync(heroVideoPath)
+  ? crypto.createHash('md5').update(fs.readFileSync(heroVideoPath)).digest('hex').slice(0, 8) : '';
+if (heroVideoVersion && !fs.existsSync(path.join(ROOT, 'public/images/hero-poster.webp'))) {
+  warnings.push('public/videos/hero.mp4 has no public/images/hero-poster.webp (blank phone until the video loads)');
+}
 const featured = portfolio.filter((i) => i.featured).slice(0, 3);
 const pages = fs.readdirSync(path.join(SRC, 'pages')).filter((f) => f.endsWith('.html'));
 const sitemap = [];
-const warnings = [];
 
 for (const file of pages) {
   const { meta, body } = parsePage(read(`src/pages/${file}`));
@@ -174,6 +180,9 @@ for (const file of pages) {
     portfolioGrid: portfolio.map(cardHtml).join('\n'),
     portfolioFilters: filtersHtml(portfolio),
     featuredGrid: featured.map(cardHtml).join('\n'),
+    // Hero reel: present when public/videos/hero.mp4 exists; value = content hash for cache-busting
+    heroVideo: heroVideoVersion,
+    noHeroVideo: !heroVideoVersion,
     formAction: config.formEndpoint || '/contact',
     jsonLd: slug === 'index' ? localBusinessJsonLd() : '',
     ogImage: config.siteUrl ? `${config.siteUrl.replace(/\/$/, '')}/images/og-image.jpg` : '/images/og-image.jpg',

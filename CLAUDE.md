@@ -33,6 +33,7 @@ flixbynick-site/
 ├── package.json              ← npm scripts only, no dependencies
 ├── scripts/
 │   ├── build.js              ← the build: templating, CSS bundle, sitemap, robots.txt
+│   ├── prepare-hero-video.sh ← compresses a reel into public/videos/hero.mp4 + poster
 │   └── serve.js              ← local preview server for dist/
 ├── src/
 │   ├── pages/                ← one file per page → dist/<name>.html
@@ -65,6 +66,7 @@ flixbynick-site/
 │   │   ├── site.js           ← every page: mobile nav + ad attribution (UTM/fbclid) capture
 │   │   ├── motion.js         ← every page: scroll reveals, [data-tilt] 3D pointer tilt, header shadow
 │   │   ├── contact-form.js   ← contact page: validation, submit, redirect to thank-you
+│   │   ├── hero.js           ← home page: hero reel in the phone (lazy load, sound toggle, pause off screen)
 │   │   ├── lead.js           ← thank-you page: fires fbq('track','Lead') once
 │   │   └── portfolio.js      ← portfolio: category filter + click-to-load embeds
 │   └── data/
@@ -184,9 +186,10 @@ Long videos belong on YouTube/Vimeo via `embed`, which loads the player only on 
   with the commented `<img>` markup)
 - `src/data/portfolio.json`: real projects
 - `src/pages/privacy.html`: review the starter policy, then remove its `.todo` line
-- Hero reel: in `index.html` `.phone__screen`, replace the logo `<img>` with
-  `<video autoplay muted loop playsinline preload="metadata" poster="images/hero.webp"><source src="videos/hero.mp4" type="video/mp4"></video>`
-  (keep it under ~3 MB, 6–10 s)
+- Hero reel (phone on the home page): the reel goes in automatically when `public/videos/hero.mp4`
+  exists. Make it from any vertical clip with `scripts/prepare-hero-video.sh <clip.mp4> [poster-second]`
+  (needs ffmpeg). It writes a 720×1280 web-optimized MP4 (aim for ≤ 3 MB, ~15–30 s) plus
+  `public/images/hero-poster.webp`. Delete the raw upload afterwards. Without the file, the phone shows the logo.
 
 ## Motion + 3D (07-motion-depth.css, motion.js)
 - Easing tokens: `--ease-spring` (bouncy; CSS `linear()` spring with cubic-bezier fallback) and
@@ -197,8 +200,10 @@ Long videos belong on YouTube/Vimeo via `embed`, which loads the player only on 
 - Scroll reveal is automatic for the selectors listed in `REVEAL` in motion.js; only elements
   below the fold are animated, so nothing above the fold ever flashes or hides.
 - Everything respects `prefers-reduced-motion`; without JS the page is fully static and visible.
-- Home hero: `.hero__stage` (3D phone + floating chips). The phone screen shows the logo; swap in a
-  muted looping reel later (see "Hero reel"). Ticker band text lives in index.html.
+- Home hero: `.hero__stage` (3D phone + floating chips, tilts with the pointer). With a hero reel,
+  `hero.js` loads it only after the page `load` event, plays it muted on loop, adds a "Tap for sound"
+  toggle, drives the progress bar, and pauses it off screen / in hidden tabs / with reduced motion.
+  Ticker band text lives in index.html.
 
 ## Design conventions
 - Colors only via the tokens in `01-tokens.css` (from the brand color chart). Cyan/pink are
