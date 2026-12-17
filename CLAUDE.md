@@ -60,8 +60,11 @@ flixbynick-site/
 │   │   ├── 04-components.css ← buttons, cards, steps, chips, media, forms
 │   │   ├── 05-header-footer.css
 │   │   ├── 06-pages.css      ← page-specific sections (hero, contact layout, …)
-│   │   └── 07-motion-depth.css ← redesign layer: spring easing, shadows, 3D tilt, extruded text,
-│   │                            floating header, hero phone stage, ticker, CTA card, scroll reveal
+│   │   ├── 07-motion-depth.css ← redesign layer: spring easing, shadows, 3D tilt, extruded text,
+│   │   │                        floating header, hero phone stage, ticker, CTA card, scroll reveal
+│   │   └── 08-atmosphere.css ← background depth: film grain, cyan/pink stage lights, perspective
+│   │                            grid floor (heroes, CTA), dot texture + light tints on white sections.
+│   │                            Tune strength with the --atmo-* tokens at the top
 │   ├── js/                   ← copied to dist/assets/js/, loaded with defer
 │   │   ├── site.js           ← every page: mobile nav + ad attribution (UTM/fbclid) capture
 │   │   ├── motion.js         ← every page: scroll reveals, [data-tilt] 3D pointer tilt, header shadow
