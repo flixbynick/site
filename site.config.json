@@ -21,7 +21,7 @@
   "instagramHandle": "@flixbynick_",
   "facebookUrl": "",
   "metaPixelId": "1167216505780850",
-  "formEndpoint": "",
+  "formEndpoint": "https://api.web3forms.com/submit",
   "legalName": "FlixByNick LLC",
-  "formAccessKey": ""
+  "formAccessKey": "f20108d3-8988-4da2-8909-1c7f64647df2"
 }
