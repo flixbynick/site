@@ -9,25 +9,6 @@
 .deco__shape{animation:bob 9s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
 @keyframes bob{from{transform:translateY(-10px) rotate(-4deg)}to{transform:translateY(12px) rotate(5deg)}}
 
-/* Glass cube that slowly turns */
-.deco__cube{--s:110px;width:var(--s);height:var(--s);position:relative;transform-style:preserve-3d;animation:spin3d 26s linear infinite}
-.deco__cube i{position:absolute;inset:0;border-radius:10px;border:1px solid rgba(34,188,214,.55);
-  background:linear-gradient(135deg,rgba(34,188,214,.30),rgba(237,109,160,.16));box-shadow:inset 0 0 22px rgba(34,188,214,.35)}
-.deco__cube i:nth-child(1){transform:translateZ(calc(var(--s)/2))}
-.deco__cube i:nth-child(2){transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
-.deco__cube i:nth-child(3){transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
-.deco__cube i:nth-child(4){transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}
-.deco__cube i:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--s)/2))}
-.deco__cube i:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
-@keyframes spin3d{from{transform:rotateX(-24deg) rotateY(0)}to{transform:rotateX(-24deg) rotateY(360deg)}}
-
-/* Glossy sphere */
-.deco__orb{width:var(--s,140px);height:var(--s,140px);border-radius:50%;
-  background:radial-gradient(circle at 32% 28%,#fff 0 6%,rgba(255,255,255,.0) 22%),radial-gradient(circle at 40% 35%,#5fd3e6,#22BCD6 38%,#127C8F 72%,#0b4f5b);
-  box-shadow:inset -14px -18px 30px rgba(0,0,0,.25),0 30px 40px -20px rgba(18,124,143,.55)}
-.deco__orb--pink{background:radial-gradient(circle at 32% 28%,#fff 0 6%,rgba(255,255,255,0) 22%),radial-gradient(circle at 40% 35%,#f7a6c6,#ED6DA0 40%,#B83C72 75%,#7d2750);
-  box-shadow:inset -12px -16px 26px rgba(0,0,0,.22),0 26px 36px -18px rgba(184,60,114,.5)}
-
 /* Tilted ring, like a lens */
 .deco__ring{width:var(--s,190px);height:var(--s,190px);border-radius:50%;
   background:conic-gradient(from 200deg,#22BCD6,#ED6DA0,#f3c1d6,#22BCD6);
@@ -98,6 +79,6 @@
   .section--dark{clip-path:polygon(0 0,100% 6vw,100% 100%,0 calc(100% - 6vw));padding-block:calc(var(--space-xl) + 6vw)}
 }
 @media (prefers-reduced-motion:reduce){
-  .deco__shape,.deco__cube{animation:none}
+  .deco__shape{animation:none}
   .reveal{transform:none}
 }

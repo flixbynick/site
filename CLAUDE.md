@@ -204,7 +204,7 @@ Long videos belong on YouTube/Vimeo via `embed`, which loads the player only on 
   CSS must use `--rx`/`--ry` in its transform (see `.card`, `.cta-card`, `.hero__stage .phone`).
 - Scroll reveal is automatic for the selectors listed in `REVEAL` in motion.js; only elements
   below the fold are animated, so nothing above the fold ever flashes or hides.
-- Floating 3D shapes (cube, orb, ring, play tile) are injected by motion.js into each `main > .section`
+- Floating 3D shapes (color ring, play tile) are injected by motion.js into each `main > .section`
   (not the CTA band) and each `.page-hero`, cycling through `LAYOUTS`; they move with scroll parallax.
   Styles live in 09-depth.css. Remove a section's shapes by skipping it in the selector.
 - Everything respects `prefers-reduced-motion`; without JS the page is fully static and visible.

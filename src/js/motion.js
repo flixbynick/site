@@ -38,18 +38,15 @@
     });
   }
 
-  // Floating 3D objects behind sections, with scroll parallax. Layouts cycle per section;
+  // Floating 3D objects (ring, play tile) behind sections, with scroll parallax. Layouts cycle per section;
   // each item: [shape, side ('l'|'r'), top %, depth (parallax strength), extra class].
   var LAYOUTS = [
-    [['cube', 'r', 8, 0.18], ['orb', 'l', 70, 0.32, 'sm-hide']],
-    [['orb-pink', 'r', 64, 0.3], ['ring', 'l', 70, 0.22, 'sm-hide']],
-    [['play', 'r', 14, 0.2], ['cube', 'l', 62, 0.12, 'sm-hide']],
-    [['orb', 'r', 58, 0.28], ['ring', 'l', 74, 0.16, 'sm-hide']]
+    [['play', 'r', 10, 0.18]],
+    [['ring', 'l', 70, 0.22, 'sm-hide']],
+    [['play', 'r', 14, 0.2]],
+    [['ring', 'l', 74, 0.16, 'sm-hide']]
   ];
   function shapeHtml(kind) {
-    if (kind === 'cube') return '<span class="deco__cube"><i></i><i></i><i></i><i></i><i></i><i></i></span>';
-    if (kind === 'orb') return '<span class="deco__orb"></span>';
-    if (kind === 'orb-pink') return '<span class="deco__orb deco__orb--pink" style="--s:96px"></span>';
     if (kind === 'ring') return '<span class="deco__ring-wrap"><span class="deco__ring"></span></span>';
     return '<span class="deco__play"></span>';
   }
@@ -64,7 +61,7 @@
       var item = document.createElement('span');
       item.className = 'deco__item' + (it[4] ? ' deco__item--hide-sm' : '');
       item.style.top = it[2] + '%';
-      item.style[it[1] === 'l' ? 'left' : 'right'] = '-1%';
+      item.style[it[1] === 'l' ? 'left' : 'right'] = it[0] === 'play' ? '3%' : '-1%';
       item.innerHTML = '<span class="deco__shape" style="--d:' + (-k * 3 - n) + 's">' + shapeHtml(it[0]) + '</span>';
       item._depth = it[3];
       wrap.appendChild(item);
