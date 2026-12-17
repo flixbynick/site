@@ -1,7 +1,6 @@
-/* Contact form: validates, adds ad attribution, then submits.
-   formEndpoint "netlify" -> URL-encoded POST to "/" (Netlify Forms, form name "lead").
-   Any other URL         -> multipart POST to that URL (Formspree, Zapier, CRM webhook…).
-   On success the visitor goes to thank-you.html, where the Meta "Lead" event fires. */
+/* Contact form: validates, adds ad attribution, then POSTs the form (multipart) to
+   formEndpoint from site.config.json (Web3Forms, Formspree, Zapier/Make webhook, CRM…).
+   On success the visitor goes to /thank-you, where the Meta "Lead" event fires. */
 (function () {
   var form = document.getElementById('lead-form');
   if (!form) return;
@@ -31,7 +30,11 @@
     if (form.elements.company_website && form.elements.company_website.value) return; // honeypot
 
     if (!endpoint) {
-      showError('This form is not connected yet. Set "formEndpoint" in site.config.json and rebuild.');
+      // Form service not connected yet: point visitors to a direct way to reach Nick instead.
+      var phone = form.getAttribute('data-phone'), email = form.getAttribute('data-email');
+      showError('Online requests are temporarily unavailable. Please ' +
+        (phone ? 'call or text ' + phone : '') + (phone && email ? ', or ' : '') +
+        (email ? 'email ' + email : '') + ' and I\'ll get right back to you.');
       return;
     }
 
@@ -48,10 +51,7 @@
     data.set('services', Array.prototype.filter.call(services, function (c) { return c.checked; })
       .map(function (c) { return c.value; }).join(', '));
 
-    var isNetlify = endpoint === 'netlify';
-    var request = isNetlify
-      ? fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() })
-      : fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+    var request = fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
 
     button.disabled = true;
     button.textContent = 'Sending…';
@@ -60,7 +60,7 @@
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         try { sessionStorage.setItem('fbn_lead_event_id', eventId); } catch (err) { /* ignore */ }
-        window.location.href = 'thank-you.html';
+        window.location.href = '/thank-you';
       })
       .catch(function () {
         button.disabled = false;

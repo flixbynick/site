@@ -169,13 +169,14 @@ for (const file of pages) {
     year: new Date().getFullYear(),
     page: { ...meta, slug, file, canonical: config.siteUrl ? `${config.siteUrl.replace(/\/$/, '')}/${slug === 'index' ? '' : slug}` : '' },
     nav: { [slug]: ' aria-current="page"' },
-    cssHref: `assets/site.css?v=${cssVersion}`,
-    scriptTags: scripts.map((s) => `<script src="assets/js/${s}.js?v=${jsVersions[s]}" defer></script>`).join('\n'),
+    cssHref: `/assets/site.css?v=${cssVersion}`,
+    scriptTags: scripts.map((s) => `<script src="/assets/js/${s}.js?v=${jsVersions[s]}" defer></script>`).join('\n'),
     portfolioGrid: portfolio.map(cardHtml).join('\n'),
     portfolioFilters: filtersHtml(portfolio),
     featuredGrid: featured.map(cardHtml).join('\n'),
+    formAction: config.formEndpoint || '/contact',
     jsonLd: slug === 'index' ? localBusinessJsonLd() : '',
-    ogImage: config.siteUrl ? `${config.siteUrl.replace(/\/$/, '')}/images/og-image.jpg` : 'images/og-image.jpg',
+    ogImage: config.siteUrl ? `${config.siteUrl.replace(/\/$/, '')}/images/og-image.jpg` : '/images/og-image.jpg',
   };
   const html = render(read('src/partials/layout.html'), { ...ctx, content: render(body, ctx) });
   fs.writeFileSync(path.join(DIST, file), html);
@@ -191,7 +192,7 @@ if (config.siteUrl) {
 fs.writeFileSync(path.join(DIST, 'robots.txt'),
   `User-agent: *\nAllow: /\n${config.siteUrl ? `Sitemap: ${config.siteUrl.replace(/\/$/, '')}/sitemap.xml\n` : ''}`);
 
-for (const [key, why] of [['siteUrl', 'canonical URLs + sitemap'], ['email', 'contact details'], ['formEndpoint', 'contact form will not submit (use "netlify" for Netlify Forms)'], ['metaPixelId', 'no Meta Pixel / Lead tracking']]) {
+for (const [key, why] of [['siteUrl', 'canonical URLs + sitemap'], ['email', 'contact details'], ['formEndpoint', 'contact form shows phone/email instead of submitting'], ['metaPixelId', 'no Meta Pixel / Lead tracking']]) {
   if (!config[key]) warnings.push(`site.config.json "${key}" is empty — ${why}`);
 }
 console.log(`Built ${pages.length} pages -> dist/ (css ${(css.length / 1024).toFixed(1)} KB)`);

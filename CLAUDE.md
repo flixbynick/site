@@ -11,19 +11,18 @@ npm run build   # src/ + public/ -> dist/   (node scripts/build.js)
 npm run dev     # build, then preview at http://localhost:8080
 ```
 
-Requires Node 18+. Hosted on **Netlify** (repo `flixbynick/site`, branch `main` auto-deploys;
-build settings and cache headers in `netlify.toml`). Live domain: https://flixbynick.com `dist/` is generated: never edit it by hand, it's wiped on every build.
+Requires Node 18+. Hosted on **Cloudflare Pages**, connected to GitHub repo `flixbynick/site`
+(build command `npm run build`, output directory `dist`). Pushing `main` deploys production at
+https://flixbynick.com. Response headers live in `public/_headers` (Cloudflare format).
+Cloudflare serves clean URLs, so all links are root-based and extensionless (`/about`, `/contact`). `dist/` is generated: never edit it by hand, it's wiped on every build.
 The build prints warnings for anything still missing in `site.config.json`.
 
 ## Change workflow: preview first, then publish
-1. Work on the **`draft`** branch, never directly on `main`. Pushing `draft` is safe: Netlify
-   only publishes `main`.
-2. After each change: `npm run build`, then update the private **preview artifact**
-   "FlixByNick website preview" (claude.ai, slug `1bd337b6-032c-41e0-aeac-871d6a71d71c`) with every
-   file in `dist/` (replace mode; skip robots.txt and sitemap.xml). Nick reviews it there.
-   In the preview, the contact form can't submit (Netlify Forms only works on Netlify) and the
-   Meta Pixel doesn't load.
-3. Only when Nick approves: merge `draft` into `main` and push `main`, which goes live on Netlify.
+1. Work on the **`draft`** branch, never directly on `main`.
+2. Push `draft`. Cloudflare Pages builds every non-production branch as a **preview deployment**
+   at `https://draft.<project-name>.pages.dev` (Cloudflare dashboard → the project → Deployments).
+   Nick reviews it there. The Meta Pixel is skipped on preview hosts (pixel.html checks the domain).
+3. Only when Nick approves: merge `draft` into `main` and push `main`, which goes live.
 
 ## Folder structure
 
@@ -32,7 +31,6 @@ flixbynick-site/
 ├── CLAUDE.md                 ← this file
 ├── site.config.json          ← business details, Meta Pixel ID, form endpoint (edit first!)
 ├── package.json              ← npm scripts only, no dependencies
-├── netlify.toml              ← Netlify build command, publish dir, cache headers
 ├── scripts/
 │   ├── build.js              ← the build: templating, CSS bundle, sitemap, robots.txt
 │   └── serve.js              ← local preview server for dist/
@@ -72,6 +70,7 @@ flixbynick-site/
 │   └── data/
 │       └── portfolio.json    ← portfolio items (see "Adding portfolio media")
 └── public/                   ← copied as-is into dist/
+    ├── _headers              ← Cloudflare Pages cache + security headers
     ├── fonts/                ← lexend-latin.woff2, inter-latin.woff2
     ├── images/               ← logos, favicon, og-image.jpg (add photos/posters here)
     └── videos/               ← (create) self-hosted MP4s
@@ -111,30 +110,24 @@ Links are relative (`about.html`), so the site works on any host or sub-folder.
 | `email`, `phone`, `phoneHref` | Shown in footer/contact. `phoneHref` = `+19168244276` format |
 | `instagramUrl`, `instagramHandle`, `facebookUrl` | Footer links + portfolio "Follow" banner |
 | `metaPixelId` | Meta Pixel (dataset) ID from Events Manager. Empty = no pixel code at all |
-| `formEndpoint` | `"netlify"` = Netlify Forms (current). Or any URL to POST to instead (Formspree, Zapier, CRM webhook) |
+| `formEndpoint` | URL the contact form POSTs to (Web3Forms `https://api.web3forms.com/submit`, a Formspree form URL, a Zapier/Make webhook…). Empty = form shows phone/email instead |
+| `formAccessKey` | Web3Forms access key (public by design). Adds `access_key`, `subject`, `from_name`, `redirect` hidden fields. Leave empty for other services |
 
 ## Contact form + Meta Ads lead pipeline
 
-Point Meta ad traffic at `contact.html` with UTM tags, e.g.
-`contact.html?utm_source=facebook&utm_medium=paid&utm_campaign={{campaign.name}}&utm_content={{ad.name}}`
+Point Meta ad traffic at `https://flixbynick.com/contact` with UTM tags, e.g.
+`/contact?utm_source=facebook&utm_medium=paid&utm_campaign={{campaign.name}}&utm_content={{ad.name}}`
 (the `{{…}}` parts are Meta's own URL macros: paste them as-is into the ad's URL parameters).
 
 Flow:
 1. `site.js` saves `utm_*`, `fbclid`, landing page and referrer to localStorage (30 days) on any page.
-2. `contact-form.js` validates, copies attribution into the form's hidden inputs, then submits.
-   With `formEndpoint: "netlify"` it sends a URL-encoded POST to `/` (Netlify Forms, form name **`lead`**);
-   otherwise multipart form data to the URL. Fields:
+2. `contact-form.js` validates, copies attribution into the form's hidden inputs, then POSTs
+   **multipart form data** to `formEndpoint`. Any 2xx response counts as success. Without JavaScript
+   the form posts natively to the same endpoint (Web3Forms then redirects to `/thank-you`). Fields:
    `name, business, email, phone, industry, city, services, budget, timeline, goal,
    preferred_contact, consent, event_id, submitted_at, utm_source, utm_medium, utm_campaign,
-   utm_content, utm_term, fbclid, landing_page, referrer`.
-   Any 2xx response counts as success. Without JavaScript the form still posts natively to Netlify
-   and lands on `thank-you.html` (the form's `action`).
-   **Netlify Forms rules:** Netlify only stores fields that exist in the built HTML form, so every
-   field (including the hidden attribution inputs at the top of `lead-form.html`) must stay in that
-   partial. Keep `name="lead"`, `data-netlify="true"`, the `form-name` hidden input and
-   `netlify-honeypot="company_website"`. Submissions: Netlify → project → Forms. Email alerts:
-   Project configuration → Notifications → Emails and webhooks → Form submission notifications.
-3. On success → `thank-you.html`, where `lead.js` fires `fbq('track','Lead', {}, {eventID})`.
+   utm_content, utm_term, fbclid, landing_page, referrer` (+ Web3Forms fields when a key is set).
+3. On success → `/thank-you`, where `lead.js` fires `fbq('track','Lead', {}, {eventID})`.
    The Lead event fires only after a real submission (not on refresh or a direct visit). Use the
    thank-you page URL or the Lead event as the conversion for Meta campaign optimization.
 4. `event_id` is sent with both the form data and the pixel event, so a server-side Conversions
