@@ -38,6 +38,57 @@
     });
   }
 
+  // Floating 3D objects behind sections, with scroll parallax. Layouts cycle per section;
+  // each item: [shape, side ('l'|'r'), top %, depth (parallax strength), extra class].
+  var LAYOUTS = [
+    [['cube', 'r', 8, 0.18], ['orb', 'l', 70, 0.32, 'sm-hide']],
+    [['orb-pink', 'r', 64, 0.3], ['ring', 'l', 70, 0.22, 'sm-hide']],
+    [['play', 'r', 14, 0.2], ['cube', 'l', 62, 0.12, 'sm-hide']],
+    [['orb', 'r', 58, 0.28], ['ring', 'l', 74, 0.16, 'sm-hide']]
+  ];
+  function shapeHtml(kind) {
+    if (kind === 'cube') return '<span class="deco__cube"><i></i><i></i><i></i><i></i><i></i><i></i></span>';
+    if (kind === 'orb') return '<span class="deco__orb"></span>';
+    if (kind === 'orb-pink') return '<span class="deco__orb deco__orb--pink" style="--s:96px"></span>';
+    if (kind === 'ring') return '<span class="deco__ring-wrap"><span class="deco__ring"></span></span>';
+    return '<span class="deco__play"></span>';
+  }
+  var decoItems = [];
+  document.querySelectorAll('main > .section:not(.cta-band), main > .page-hero').forEach(function (sec, n) {
+    if (sec.querySelector('.deco')) return;
+    var layout = sec.classList.contains('page-hero') ? [['play', 'r', 18, 0.15, 'sm-hide']] : LAYOUTS[n % LAYOUTS.length];
+    var wrap = document.createElement('div');
+    wrap.className = 'deco';
+    wrap.setAttribute('aria-hidden', 'true');
+    layout.forEach(function (it, k) {
+      var item = document.createElement('span');
+      item.className = 'deco__item' + (it[4] ? ' deco__item--hide-sm' : '');
+      item.style.top = it[2] + '%';
+      item.style[it[1] === 'l' ? 'left' : 'right'] = '-1%';
+      item.innerHTML = '<span class="deco__shape" style="--d:' + (-k * 3 - n) + 's">' + shapeHtml(it[0]) + '</span>';
+      item._depth = it[3];
+      wrap.appendChild(item);
+      decoItems.push({ el: item, sec: sec });
+    });
+    sec.insertBefore(wrap, sec.firstChild);
+  });
+  if (!reduce && decoItems.length) {
+    var ticking = false;
+    var parallax = function () {
+      ticking = false;
+      var vh = window.innerHeight;
+      decoItems.forEach(function (d) {
+        var r = d.sec.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        var off = (r.top + r.height / 2 - vh / 2) * d.el._depth;
+        d.el.style.setProperty('--py', (-off).toFixed(1) + 'px');
+      });
+    };
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(parallax); } }, { passive: true });
+    window.addEventListener('resize', parallax);
+    parallax();
+  }
+
   // 3D tilt: [data-tilt] follows the pointer (desktop only). data-tilt="12" sets max degrees.
   if (!reduce && finePointer) {
     document.querySelectorAll('[data-tilt]').forEach(function (el) {

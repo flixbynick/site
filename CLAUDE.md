@@ -62,9 +62,11 @@ flixbynick-site/
 │   │   ├── 06-pages.css      ← page-specific sections (hero, contact layout, …)
 │   │   ├── 07-motion-depth.css ← redesign layer: spring easing, shadows, 3D tilt, extruded text,
 │   │   │                        floating header, hero phone stage, ticker, CTA card, scroll reveal
-│   │   └── 08-atmosphere.css ← background depth: film grain, cyan/pink stage lights, perspective
-│   │                            grid floor (heroes, CTA), dot texture + light tints on white sections.
-│   │                            Tune strength with the --atmo-* tokens at the top
+│   │   ├── 08-atmosphere.css ← background depth: film grain, cyan/pink stage lights, perspective
+│   │   │                        grid floor (heroes, CTA), dot texture + light tints on white sections.
+│   │   │                        Tune strength with the --atmo-* tokens at the top
+│   │   └── 09-depth.css    ← 3D below the hero: floating shapes (injected by motion.js), angled dark band,
+│   │                          layered card content, featured-reel stage, glass values/steps
 │   ├── js/                   ← copied to dist/assets/js/, loaded with defer
 │   │   ├── site.js           ← every page: mobile nav + ad attribution (UTM/fbclid) capture
 │   │   ├── motion.js         ← every page: scroll reveals, [data-tilt] 3D pointer tilt, header shadow
@@ -202,6 +204,9 @@ Long videos belong on YouTube/Vimeo via `embed`, which loads the player only on 
   CSS must use `--rx`/`--ry` in its transform (see `.card`, `.cta-card`, `.hero__stage .phone`).
 - Scroll reveal is automatic for the selectors listed in `REVEAL` in motion.js; only elements
   below the fold are animated, so nothing above the fold ever flashes or hides.
+- Floating 3D shapes (cube, orb, ring, play tile) are injected by motion.js into each `main > .section`
+  (not the CTA band) and each `.page-hero`, cycling through `LAYOUTS`; they move with scroll parallax.
+  Styles live in 09-depth.css. Remove a section's shapes by skipping it in the selector.
 - Everything respects `prefers-reduced-motion`; without JS the page is fully static and visible.
 - Home hero: `.hero__stage` (3D phone + floating chips, tilts with the pointer). With a hero reel,
   `hero.js` loads it only after the page `load` event, plays it muted on loop, adds a "Tap for sound"

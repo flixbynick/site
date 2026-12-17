@@ -1,0 +1,103 @@
+/* ===== Depth: 3D objects, layered cards and stage lighting below the hero =====
+   Floating shapes are injected by motion.js (.deco) into each .section and move with
+   scroll parallax. Everything is decorative (aria-hidden) and sits behind the content. */
+
+/* --- Floating 3D objects --- */
+.deco{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.deco__item{position:absolute;transform:translate3d(0,var(--py,0px),0);will-change:transform}
+.deco__shape,.deco__shape span{display:block}
+.deco__shape{animation:bob 9s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+@keyframes bob{from{transform:translateY(-10px) rotate(-4deg)}to{transform:translateY(12px) rotate(5deg)}}
+
+/* Glass cube that slowly turns */
+.deco__cube{--s:110px;width:var(--s);height:var(--s);position:relative;transform-style:preserve-3d;animation:spin3d 26s linear infinite}
+.deco__cube i{position:absolute;inset:0;border-radius:10px;border:1px solid rgba(34,188,214,.55);
+  background:linear-gradient(135deg,rgba(34,188,214,.30),rgba(237,109,160,.16));box-shadow:inset 0 0 22px rgba(34,188,214,.35)}
+.deco__cube i:nth-child(1){transform:translateZ(calc(var(--s)/2))}
+.deco__cube i:nth-child(2){transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
+.deco__cube i:nth-child(3){transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
+.deco__cube i:nth-child(4){transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}
+.deco__cube i:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--s)/2))}
+.deco__cube i:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
+@keyframes spin3d{from{transform:rotateX(-24deg) rotateY(0)}to{transform:rotateX(-24deg) rotateY(360deg)}}
+
+/* Glossy sphere */
+.deco__orb{width:var(--s,140px);height:var(--s,140px);border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,#fff 0 6%,rgba(255,255,255,.0) 22%),radial-gradient(circle at 40% 35%,#5fd3e6,#22BCD6 38%,#127C8F 72%,#0b4f5b);
+  box-shadow:inset -14px -18px 30px rgba(0,0,0,.25),0 30px 40px -20px rgba(18,124,143,.55)}
+.deco__orb--pink{background:radial-gradient(circle at 32% 28%,#fff 0 6%,rgba(255,255,255,0) 22%),radial-gradient(circle at 40% 35%,#f7a6c6,#ED6DA0 40%,#B83C72 75%,#7d2750);
+  box-shadow:inset -12px -16px 26px rgba(0,0,0,.22),0 26px 36px -18px rgba(184,60,114,.5)}
+
+/* Tilted ring, like a lens */
+.deco__ring{width:var(--s,190px);height:var(--s,190px);border-radius:50%;
+  background:conic-gradient(from 200deg,#22BCD6,#ED6DA0,#f3c1d6,#22BCD6);
+  -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 20px),#000 calc(100% - 19px));mask:radial-gradient(closest-side,transparent calc(100% - 20px),#000 calc(100% - 19px));
+  opacity:.85}
+.deco__ring-wrap{transform:perspective(700px) rotateX(58deg) rotateZ(-18deg);filter:drop-shadow(0 22px 16px rgba(31,32,34,.22))}
+
+/* Glass play tile */
+.deco__play{width:var(--s,110px);height:calc(var(--s,110px)*1.4);border-radius:20px;position:relative;
+  background:linear-gradient(150deg,#45484b,#2e3032);border:1px solid rgba(255,255,255,.18);
+  box-shadow:8px 8px 0 var(--pink),0 24px 40px -18px rgba(31,32,34,.35);transform:perspective(500px) rotateY(-24deg) rotateX(10deg)}
+.deco__play::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-35%,-50%);border-left:28px solid var(--cyan);border-block:17px solid transparent;filter:drop-shadow(0 0 8px rgba(34,188,214,.8))}
+.section--dark .deco__play,.page-hero .deco__play{background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border-color:rgba(255,255,255,.22)}
+
+/* --- Angled dark band: breaks up the stack of flat rectangles --- */
+.section--dark{clip-path:polygon(0 0,100% 3.5vw,100% 100%,0 calc(100% - 3.5vw));padding-block:calc(var(--space-xl) + 3.5vw)}
+.section--dark::after{content:"";position:absolute;z-index:-1;pointer-events:none;left:-50%;right:-50%;bottom:0;height:60%;
+  background-image:linear-gradient(rgba(34,188,214,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);
+  background-size:60px 60px;background-position:center bottom;transform:perspective(560px) rotateX(64deg);transform-origin:bottom center;
+  -webkit-mask-image:linear-gradient(to top,#000,transparent 80%);mask-image:linear-gradient(to top,#000,transparent 80%)}
+
+/* --- Cards: content floats above the surface when tilted --- */
+.card,.section--dark .steps li,.values li,.form-card{transform-style:preserve-3d}
+.card > *,.section--dark .steps li > *{transform:translateZ(26px)}
+.card > .card__icon{transform:translateZ(48px)}
+.card:hover > .card__icon{transform:translateZ(48px) translateY(-4px) rotate(-6deg) scale(1.06)}
+.card{border:1px solid rgba(56,58,60,.08);box-shadow:inset 0 1px 0 #fff,0 1px 0 rgba(56,58,60,.06),0 22px 44px -26px rgba(31,32,34,.35)}
+.card:hover{box-shadow:inset 0 1px 0 #fff,10px 12px 0 var(--cyan),0 30px 60px -28px rgba(31,32,34,.45)}
+
+/* Steps on dark: glass panels with lit numbers, joined by a light trail */
+.section--dark .steps{position:relative}
+@media (min-width:860px){.section--dark .steps::before{content:"";position:absolute;left:8%;right:8%;top:2.9rem;height:2px;z-index:0;
+  background:linear-gradient(90deg,transparent,rgba(34,188,214,.8),rgba(237,109,160,.8),transparent);filter:drop-shadow(0 0 8px rgba(34,188,214,.7))}}
+.section--dark .steps li{z-index:1;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 30px 50px -30px rgba(0,0,0,.6);
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .7s var(--ease-spring),background-color .3s ease}
+.section--dark .steps li:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-8px)}
+.section--dark .steps li.is-tilting{transition-duration:.2s}
+.section--dark .steps li::before{transform:translateZ(44px);font-size:2.8rem}
+
+/* Featured work: a lit stage with the reels angled toward the middle */
+.work-grid--featured{position:relative;perspective:1400px}
+.work-grid--featured::before{content:"";position:absolute;z-index:-1;left:5%;right:5%;bottom:-40px;height:46%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(34,188,214,.28),rgba(237,109,160,.10) 60%,transparent);filter:blur(10px)}
+@media (min-width:900px){
+  .work-grid--featured .work-card:not(.reveal){transition:transform .8s var(--ease-spring)}
+  .work-grid--featured .work-card:nth-child(1):not(.reveal){transform:rotateY(14deg) translateZ(-30px)}
+  .work-grid--featured .work-card:nth-child(2):not(.reveal){transform:translateZ(40px) translateY(-14px)}
+  .work-grid--featured .work-card:nth-child(3):not(.reveal){transform:rotateY(-14deg) translateZ(-30px)}
+  .work-grid--featured .work-card:hover:not(.reveal){transform:translateZ(60px) translateY(-10px)}
+}
+
+/* Values: glass tiles instead of flat rules */
+.values li{border:1px solid rgba(255,255,255,.9);border-top:3px solid var(--cyan);border-radius:var(--radius);padding:1.3rem 1.3rem 1.1rem;
+  background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,255,255,.5));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:0 20px 40px -26px rgba(31,32,34,.35);transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.values li:nth-child(even){border-top-color:var(--pink)}
+.values li:hover{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px);box-shadow:6px 8px 0 var(--charcoal),0 26px 50px -26px rgba(31,32,34,.45)}
+.values li.is-tilting{transition-duration:.2s}
+
+/* Scroll reveal tips up out of the page instead of only sliding */
+.reveal{transform:perspective(900px) translateY(48px) rotateX(16deg) scale(.96);transform-origin:50% 100%}
+
+@media (max-width:1280px){.deco__item{scale:.8}}
+@media (max-width:760px){
+  .deco__item--hide-sm{display:none}
+  .deco__item{scale:.7}
+  .section--dark{clip-path:polygon(0 0,100% 6vw,100% 100%,0 calc(100% - 6vw));padding-block:calc(var(--space-xl) + 6vw)}
+}
+@media (prefers-reduced-motion:reduce){
+  .deco__shape,.deco__cube{animation:none}
+  .reveal{transform:none}
+}

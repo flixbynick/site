@@ -2,9 +2,9 @@
    CSS only (no images to download). Brand lights = cyan + pink at low opacity.
    Tune the strength with the --atmo-* tokens below. */
 :root{
-  --atmo-cyan:rgba(34,188,214,.24);
-  --atmo-pink:rgba(237,109,160,.15);
-  --atmo-grain-opacity:.07;
+  --atmo-cyan:rgba(34,188,214,.30);
+  --atmo-pink:rgba(237,109,160,.20);
+  --atmo-grain-opacity:.09;
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --dots:radial-gradient(rgba(56,58,60,.13) 1px,transparent 1.3px);
 }
@@ -41,8 +41,8 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;bac
 /* --- Light sections: soft tinted light + a fading dot texture --- */
 .section:not(.section--dark):not(.section--mist):not(.cta-band){position:relative;isolation:isolate;
   background:
-    radial-gradient(760px 420px at 100% 0%,rgba(34,188,214,.07),transparent 70%),
-    radial-gradient(680px 420px at 0% 100%,rgba(237,109,160,.06),transparent 70%),
+    radial-gradient(760px 420px at 100% 0%,rgba(34,188,214,.11),transparent 70%),
+    radial-gradient(680px 420px at 0% 100%,rgba(237,109,160,.09),transparent 70%),
     #fff}
 .section:not(.section--dark):not(.cta-band)::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
   background-image:var(--dots);background-size:22px 22px;
