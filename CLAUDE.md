@@ -39,7 +39,7 @@ flixbynick-site/
 │   ├── pages/                ← one file per page → dist/<name>.html
 │   │   ├── index.html        ← Home
 │   │   ├── portfolio.html    ← Portfolio (grid rendered from data/portfolio.json)
-│   │   ├── about.html        ← About (has [PLACEHOLDER] story + photo slot)
+│   │   ├── about.html        ← About (story + headshot: images/nick.webp + nick@2x.webp, 4:5)
 │   │   ├── contact.html      ← Lead page for Meta Ads traffic
 │   │   ├── thank-you.html    ← post-submit page; fires the Meta "Lead" event (noindex)
 │   │   ├── privacy.html      ← starter privacy policy (needed for Meta Pixel use)
@@ -187,8 +187,6 @@ Long videos belong on YouTube/Vimeo via `embed`, which loads the player only on 
 
 ## Placeholders still to fill
 - `site.config.json`: facebookUrl (optional). Form: Web3Forms, emails leads to flixbynick@gmail.com
-- `src/pages/about.html`: photo (`images/nick.webp`, 4:5; replace the `.photo-slot` div
-  with the commented `<img>` markup)
 - `src/data/portfolio.json`: real projects
 - `src/pages/privacy.html`: review the starter policy, then remove its `.todo` line
 - Hero reel (phone on the home page): the reel goes in automatically when `public/videos/hero.mp4`

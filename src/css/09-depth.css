@@ -72,6 +72,18 @@
 /* Scroll reveal tips up out of the page instead of only sliding */
 .reveal{transform:perspective(900px) translateY(48px) rotateX(16deg) scale(.96);transform-origin:50% 100%}
 
+/* About headshot: tilted print with a cyan offset, lit from behind, location chip floating in front */
+.photo-frame{position:relative;margin:0;max-width:520px;justify-self:center;width:100%;transform-style:preserve-3d;
+  transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(-2deg);transition:transform .8s var(--ease-spring)}
+.photo-frame.is-tilting{transition-duration:.2s}
+.photo-frame::before{content:"";position:absolute;z-index:-1;inset:-12% -14%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(34,188,214,.32),rgba(237,109,160,.16) 60%,transparent);filter:blur(16px)}
+.photo-frame img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:22px;transform:none;
+  border:6px solid #fff;box-shadow:12px 14px 0 var(--cyan),0 34px 60px -30px rgba(31,32,34,.55)}
+.photo-frame img:hover{transform:none}
+.photo-frame__chip{top:9%;left:-6%;--rot:-5deg;background:var(--pink);transform:translateZ(70px) rotate(var(--rot))}
+@media (max-width:640px){.photo-frame{max-width:420px}.photo-frame__chip{left:-2%}}
+
 @media (max-width:1280px){.deco__item{scale:.8}}
 @media (max-width:760px){
   .deco__item--hide-sm{display:none}
