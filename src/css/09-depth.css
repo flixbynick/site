@@ -6,8 +6,8 @@
 .deco{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .deco__item{position:absolute;transform:translate3d(0,var(--py,0px),0);will-change:transform}
 .deco__shape,.deco__shape span{display:block}
-.deco__shape{animation:bob 9s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
-@keyframes bob{from{transform:translateY(-10px) rotate(-4deg)}to{transform:translateY(12px) rotate(5deg)}}
+.deco__shape{animation:deco-bob 9s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+@keyframes deco-bob{from{transform:translateY(-10px) rotate(-4deg)}to{transform:translateY(12px) rotate(5deg)}}
 
 /* Tilted ring, like a lens */
 .deco__ring{width:var(--s,190px);height:var(--s,190px);border-radius:50%;

@@ -131,7 +131,7 @@ Flow:
 2. `contact-form.js` validates, copies attribution into the form's hidden inputs, then POSTs
    **multipart form data** to `formEndpoint`. Any 2xx response counts as success. Without JavaScript
    the form posts natively to the same endpoint (Web3Forms then redirects to `/thank-you`). Fields:
-   `name, business, email, phone, industry, city, services, budget, timeline, goal,
+   `name, business, email, phone, industry, city, services, timeline, goal,
    preferred_contact, consent, event_id, submitted_at, utm_source, utm_medium, utm_campaign,
    utm_content, utm_term, fbclid, landing_page, referrer` (+ Web3Forms fields when a key is set).
 3. On success → `/thank-you`, where `lead.js` fires `fbq('track','Lead', {}, {eventID})`.
@@ -140,7 +140,7 @@ Flow:
 4. `event_id` is sent with both the form data and the pixel event, so a server-side Conversions
    API event sent later by your CRM/Zapier with the same `event_id` will be de-duplicated.
 
-Qualifying questions (budget, timeline, industry, city) live in `partials/lead-form.html`.
+Qualifying questions (timeline, industry, city; budget is discussed on the call, not asked) live in `partials/lead-form.html`.
 Changing a field's `name` changes the key your CRM receives. Spam protection: hidden honeypot
 field `company_website`.
 
