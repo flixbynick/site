@@ -3,10 +3,18 @@
     "title": "Meet Nick",
     "category": "stories",
     "aspect": "vertical",
-    "featured": true,
     "description": "A quick hello from behind the camera.",
     "type": "instagram",
     "url": "https://www.instagram.com/p/DdSYelyhqfM/"
+  },
+  {
+    "title": "Pediatric dentist promo",
+    "category": "ads",
+    "aspect": "vertical",
+    "featured": true,
+    "description": "A friendly promo that helps parents get to know the practice.",
+    "type": "instagram",
+    "url": "https://www.instagram.com/p/DeH2ySHPm0w/"
   },
   {
     "title": "Christmas light installation ad",
@@ -27,14 +35,6 @@
     "description": "A sweet, fast-paced promo made to get people through the door.",
     "type": "instagram",
     "url": "https://www.instagram.com/p/DctXgydBD3a/"
-  },
-  {
-    "title": "Pediatric dentist promo",
-    "category": "ads",
-    "aspect": "vertical",
-    "description": "A friendly promo that helps parents get to know the practice.",
-    "type": "instagram",
-    "url": "https://www.instagram.com/p/DeH2ySHPm0w/"
   },
   {
     "title": "Megan's CrossFit journey",
