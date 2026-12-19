@@ -40,7 +40,9 @@ flixbynick-site/
 │   │   ├── index.html        ← Home
 │   │   ├── portfolio.html    ← Portfolio (grid rendered from data/portfolio.json)
 │   │   ├── about.html        ← About (story + headshot: images/nick.webp + nick@2x.webp, 4:5)
-│   │   ├── contact.html      ← Lead page for Meta Ads traffic
+│   │   ├── contact.html      ← public contact page (linked in the menu)
+│   │   ├── start.html        ← UNLISTED Meta Ads landing page (/start): no menu, video + reels + form;
+│   │   │                        noindex, not in sitemap, not linked from any page
 │   │   ├── thank-you.html    ← post-submit page; fires the Meta "Lead" event (noindex)
 │   │   ├── privacy.html      ← starter privacy policy (needed for Meta Pixel use)
 │   │   └── 404.html
@@ -48,7 +50,8 @@ flixbynick-site/
 │   │   ├── layout.html       ← <html> shell wrapping every page
 │   │   ├── head.html         ← meta/SEO/OG tags, font preloads, stylesheet
 │   │   ├── pixel.html        ← Meta Pixel base code (only output if metaPixelId is set)
-│   │   ├── header.html       ← logo + nav (+ mobile menu button)
+│   │   ├── header.html       ← logo + nav (+ mobile menu button); `landing: true` pages get logo + phone + one CTA
+│   │   ├── hero-phone.html   ← 3D phone with the hero reel + floating chips (home + /start)
 │   │   ├── footer.html
 │   │   ├── cta-band.html     ← "Ready for content…" call-to-action strip
 │   │   └── lead-form.html    ← the contact/qualifying form
@@ -65,13 +68,15 @@ flixbynick-site/
 │   │   ├── 08-atmosphere.css ← background depth: film grain, cyan/pink stage lights, perspective
 │   │   │                        grid floor (heroes, CTA), dot texture + light tints on white sections.
 │   │   │                        Tune strength with the --atmo-* tokens at the top
-│   │   └── 09-depth.css    ← 3D below the hero: floating shapes (injected by motion.js), angled dark band,
-│   │                          layered card content, featured-reel stage, glass values/steps
+│   │   ├── 09-depth.css    ← 3D below the hero: floating shapes (injected by motion.js), angled dark band,
+│   │   │                      layered card content, featured-reel stage, glass values/steps
+│   │   └── 10-landing.css  ← /start ad page: landing header actions, trust list, sticky mobile CTA
 │   ├── js/                   ← copied to dist/assets/js/, loaded with defer
 │   │   ├── site.js           ← every page: mobile nav + ad attribution (UTM/fbclid) capture
 │   │   ├── motion.js         ← every page: scroll reveals, [data-tilt] 3D pointer tilt, header shadow
 │   │   ├── contact-form.js   ← contact page: validation, submit, redirect to thank-you
-│   │   ├── hero.js           ← home page: hero reel in the phone (lazy load, sound toggle, pause off screen)
+│   │   ├── start.js          ← /start: hides the sticky mobile CTA while the hero buttons or form are visible
+│   │   ├── hero.js           ← home + /start: hero reel in the phone (lazy load, sound toggle, pause off screen)
 │   │   ├── lead.js           ← thank-you page: fires fbq('track','Lead') once
 │   │   └── portfolio.js      ← portfolio: category filter + click-to-load embeds
 │   └── data/
@@ -93,6 +98,7 @@ title: Page title | FlixByNick
 description: Meta description (≈150 chars)
 scripts: portfolio            ← optional, comma list of src/js files (site.js is always added)
 noindex: true                 ← optional; also excludes the page from sitemap.xml
+landing: true                 ← optional; ad landing page header (no menu, logo + phone + "#form" CTA)
 ---
 ```
 
@@ -122,14 +128,15 @@ Links are relative (`about.html`), so the site works on any host or sub-folder.
 
 ## Contact form + Meta Ads lead pipeline
 
-Point Meta ad traffic at `https://flixbynick.com/contact` with UTM tags, e.g.
-`/contact?utm_source=facebook&utm_medium=paid&utm_campaign={{campaign.name}}&utm_content={{ad.name}}`
+Point Meta ad traffic at `https://flixbynick.com/start` (the unlisted ad landing page; `/contact`
+also works) with UTM tags, e.g.
+`/start?utm_source=facebook&utm_medium=paid&utm_campaign={{campaign.name}}&utm_content={{ad.name}}`
 (the `{{…}}` parts are Meta's own URL macros: paste them as-is into the ad's URL parameters).
 
 Flow:
 1. `site.js` saves `utm_*`, `fbclid`, landing page and referrer to localStorage (30 days) on any page.
 2. `contact-form.js` validates, copies attribution into the form's hidden inputs, then POSTs
-   **multipart form data** to `formEndpoint`. Any 2xx response counts as success. Without JavaScript
+   **multipart form data** (same form on /contact and /start; `landing_page` tells them apart) to `formEndpoint`. Any 2xx response counts as success. Without JavaScript
    the form posts natively to the same endpoint (Web3Forms then redirects to `/thank-you`). Fields:
    `name, business, email, phone, industry, city, services, timeline, goal,
    preferred_contact, consent, event_id, submitted_at, utm_source, utm_medium, utm_campaign,

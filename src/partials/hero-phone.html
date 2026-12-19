@@ -1,0 +1,24 @@
+    <div class="hero__stage" data-tilt="10">
+      <!-- Hero reel: drop public/videos/hero.mp4 (+ public/images/hero-poster.webp). See CLAUDE.md → "Hero reel" -->
+      <div class="phone">
+        <div class="phone__screen">
+          <span class="phone__notch" aria-hidden="true"></span>
+          {{#if heroVideo}}
+          <video class="phone__video" muted loop playsinline preload="none" poster="/images/hero-poster.webp"
+            data-src="/videos/hero.mp4?v={{heroVideo}}" aria-label="Nick shares his story and what FlixByNick does"></video>
+          <button class="phone__sound" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="phone__sound-on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="phone__sound-off" d="m16 9 5 6m0-6-5 6"/></svg>
+            <span>Tap for sound</span>
+          </button>
+          <div class="phone__bar phone__bar--live" aria-hidden="true"><span></span></div>
+          {{/if}}
+          {{#if noHeroVideo}}
+          <img src="/images/logo-square.webp" width="512" height="512" alt="" fetchpriority="high">
+          <div class="phone__ui" aria-hidden="true"><span class="phone__play"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="phone__bar"></span></div>
+          {{/if}}
+        </div>
+      </div>
+      <span class="float-chip float-chip--a" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg>Reels that stop the scroll</span>
+      <span class="float-chip float-chip--b" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Meta Ads</span>
+      <span class="float-chip float-chip--c" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg>Local stories</span>
+    </div>

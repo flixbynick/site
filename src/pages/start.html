@@ -1,0 +1,82 @@
+---
+title: Video & Meta Ads for Eugene–Springfield Businesses | FlixByNick
+description: Scroll-stopping video and Meta Ads for local businesses in Eugene–Springfield. Tell me about your business and get a game plan.
+noindex: true
+landing: true
+scripts: contact-form, portfolio, hero, start
+---
+<!-- Ad landing page (unlisted): linked from Meta Ads only. No menu, one goal: the form at #form.
+     noindex keeps it out of Google and the sitemap. Don't link to it from other pages. -->
+<section class="hero hero--landing">
+  <div class="container hero__inner">
+    <div>
+      <p class="eyebrow">For Eugene–Springfield businesses</p>
+      <h1>Video that turns local scrollers into <span class="text-3d">customers.</span></h1>
+      <p class="lead">I'm Nick. I film, edit and run Meta Ads for local businesses, so you get content people actually watch and ads that bring them through your door.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--lg" href="#form">Get my game plan</a>
+        <a class="btn btn--ghost btn--lg" href="tel:{{phoneHref}}">Call or text {{phone}}</a>
+      </div>
+      <ul class="trust-list">
+        <li>Local to Eugene–Springfield</li>
+        <li>One person from shoot to ad</li>
+        <li>Talk to me, not a sales team</li>
+      </ul>
+    </div>
+{{> hero-phone}}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Recent work</p>
+      <h2>Made for local businesses like yours.</h2>
+      <p>Real reels for real Eugene–Springfield businesses. Tap one to watch.</p>
+    </div>
+    <div class="work-grid work-grid--featured">
+{{{featuredGrid}}}
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">What you get</p>
+      <h2>Content and ads, handled start to finish.</h2>
+    </div>
+    <ol class="steps grid grid--3">
+      <li data-tilt="6"><h3>A plan for your business</h3><p>We talk through your goals, customers and offers, then map out the videos and the campaign.</p></li>
+      <li data-tilt="6"><h3>Videos people watch</h3><p>I film at your location and edit vertical reels made for Instagram and Facebook.</p></li>
+      <li data-tilt="6"><h3>Ads that reach locals</h3><p>Your videos run as Meta Ads to nearby customers, and I tune what's working every month.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="form">
+  <div class="container contact-layout">
+    <aside class="contact-aside">
+      <p class="eyebrow">Get started</p>
+      <h2 style="font-size:var(--step-3)">Let's get your business <span class="text-3d">seen.</span></h2>
+      <ol class="steps">
+        <li><h3>Send your details</h3><p>Takes about a minute. The more I know, the better the ideas.</p></li>
+        <li><h3>I reach out personally</h3><p>A call or text from me to talk through your goals.</p></li>
+        <li><h3>Get a game plan</h3><p>A clear recommendation for content and ads, with pricing built around your goals.</p></li>
+      </ol>
+      <div class="contact-direct">
+        <p>Rather talk now?</p>
+        <p><a href="tel:{{phoneHref}}">Call or text {{phone}}</a></p>
+        <p><a href="mailto:{{email}}">{{email}}</a></p>
+      </div>
+    </aside>
+
+    <div class="form-card">
+      <h2>Tell me about your business</h2>
+      <p>Fields marked <span style="color:var(--pink-deep)">*</span> are required.</p>
+      {{> lead-form}}
+    </div>
+  </div>
+</section>
+
+<a class="sticky-cta" href="#form">Get my game plan</a>

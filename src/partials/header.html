@@ -3,6 +3,7 @@
     <a class="brand" href="/" aria-label="{{businessName}} home">
       <img src="/images/logo-wordmark.webp" srcset="/images/logo-wordmark.webp 1x, /images/logo-wordmark@2x.webp 2x" width="168" height="120" alt="{{businessName}}">
     </a>
+    {{#if fullNav}}
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
       <span class="nav-toggle__bar"></span><span class="nav-toggle__bar"></span>
     </button>
@@ -14,5 +15,12 @@
         <li><a class="btn btn--primary btn--sm" href="/contact"{{{nav.contact}}}>Start a project</a></li>
       </ul>
     </nav>
+    {{/if}}
+    {{#if landing}}
+    <div class="landing-actions">
+      <a class="landing-actions__call" href="tel:{{phoneHref}}">{{phone}}</a>
+      <a class="btn btn--primary btn--sm" href="#form">Get my game plan</a>
+    </div>
+    {{/if}}
   </div>
 </header>

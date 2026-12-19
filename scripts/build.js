@@ -175,6 +175,9 @@ for (const file of pages) {
     year: new Date().getFullYear(),
     page: { ...meta, slug, file, canonical: config.siteUrl ? `${config.siteUrl.replace(/\/$/, '')}/${slug === 'index' ? '' : slug}` : '' },
     nav: { [slug]: ' aria-current="page"' },
+    // landing: true in front matter = ad landing page (logo + one CTA, no menu)
+    landing: meta.landing === 'true',
+    fullNav: meta.landing !== 'true',
     cssHref: `/assets/site.css?v=${cssVersion}`,
     scriptTags: scripts.map((s) => `<script src="/assets/js/${s}.js?v=${jsVersions[s]}" defer></script>`).join('\n'),
     portfolioGrid: portfolio.map(cardHtml).join('\n'),

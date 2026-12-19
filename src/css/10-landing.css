@@ -1,0 +1,24 @@
+/* ===== Ad landing page (/start): focused header, trust list, sticky mobile CTA ===== */
+.landing-actions{display:flex;align-items:center;gap:1rem}
+.landing-actions__call{color:var(--white);text-decoration:none;font-weight:600;white-space:nowrap}
+.landing-actions__call:hover{color:var(--cyan)}
+@media (max-width:640px){.landing-actions__call{display:none}}
+
+.trust-list{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;list-style:none;margin:1.5rem 0 0;padding:0;color:var(--on-dark-muted);font-size:var(--step--1)}
+.trust-list li{display:flex;align-items:center;gap:.45rem}
+.trust-list li::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;
+  background:var(--cyan) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2 7 10.5l4.5-5' fill='none' stroke='%231F2022' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+
+#form{scroll-margin-top:90px}
+
+/* Sticky "Get my game plan" bar on phones; start.js hides it once the form is on screen */
+.sticky-cta{display:none}
+@media (max-width:760px){
+  .sticky-cta{display:flex;align-items:center;justify-content:center;position:fixed;z-index:80;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));
+    min-height:54px;border-radius:999px;background:var(--cyan);color:var(--ink);font:700 1.05rem/1 var(--font-display);text-decoration:none;
+    box-shadow:4px 5px 0 var(--pink),0 18px 30px -12px rgba(0,0,0,.45);transition:transform .5s var(--ease-spring),opacity .3s ease}
+  .sticky-cta.is-hidden{transform:translateY(140%);opacity:0;pointer-events:none}
+  .page-start .site-footer{padding-bottom:90px}
+}
+/* Keep the ad page calm on phones: no floating shapes behind the text */
+@media (max-width:760px){.page-start .deco{display:none}}
