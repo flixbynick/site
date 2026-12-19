@@ -12,7 +12,8 @@
     "category": "ads",
     "aspect": "vertical",
     "featured": true,
-    "description": "A friendly promo that helps parents get to know the practice.",
+    "client": "Oakmont Kids Pediatric Dentistry",
+    "description": "A warm, kid-friendly promo that introduces parents to the practice and makes the dentist feel a little less scary.",
     "type": "instagram",
     "url": "https://www.instagram.com/p/DeH2ySHPm0w/"
   },
@@ -21,8 +22,8 @@
     "category": "ads",
     "aspect": "vertical",
     "featured": true,
-    "client": "Gerard",
-    "description": "Gerard walks through his Christmas light process, step by step.",
+    "client": "Soft Wash Pros",
+    "description": "The owner walks viewers through the Christmas light install, step by step, so homeowners know exactly what they're getting.",
     "type": "instagram",
     "url": "https://www.instagram.com/p/Dfz2ANfBvSA/"
   },
@@ -40,7 +41,8 @@
     "title": "Megan's CrossFit journey",
     "category": "stories",
     "aspect": "vertical",
-    "description": "Megan shares her CrossFit journey in her own words.",
+    "client": "CrossFit The Way",
+    "description": "A member story: Megan shares her CrossFit journey in her own words and shows what the gym's community is all about.",
     "type": "instagram",
     "url": "https://www.instagram.com/p/DchVYfbPxWX/"
   },
@@ -48,7 +50,8 @@
     "title": "Barbershop hype video",
     "category": "ads",
     "aspect": "vertical",
-    "description": "A funny, high-energy promo for a local barbershop.",
+    "client": "Renegade Barber Co.",
+    "description": "A funny, high-energy promo that puts the shop's personality front and center.",
     "type": "instagram",
     "url": "https://www.instagram.com/p/DdKELfyBAa7/"
   },
@@ -56,7 +59,8 @@
     "title": "Basketball team interviews",
     "category": "stories",
     "aspect": "vertical",
-    "description": "Quick, fun interviews with a basketball team.",
+    "client": "Bushnell Men's Basketball",
+    "description": "Quick, fun player interviews that show off the team's personalities off the court.",
     "type": "instagram",
     "url": "https://www.instagram.com/p/Decef-tvF-4/"
   }
