@@ -220,6 +220,16 @@ const packagesCompact = tileOrder.map((p) => `<li class="plan${p.featured ? ' pl
   </div>
 </li>`).join('\n');
 
+// Testimonials: src/data/testimonials.json (real client messages, quoted word for word; "…" marks a trim).
+const testimonials = fs.existsSync(path.join(SRC, 'data/testimonials.json')) ? JSON.parse(read('src/data/testimonials.json')) : [];
+const initials = (n) => n.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+const testimonialsHtml = testimonials.map((q) => `<figure class="quote-card">
+  <span class="quote-card__mark" aria-hidden="true">&ldquo;</span>
+  <blockquote><p class="quote-card__headline">${esc(q.headline)}</p><p class="quote-card__body">${esc(q.quote)}</p></blockquote>
+  <figcaption>${q.logo ? `<img src="/${esc(q.logo)}" width="64" height="38" alt="" loading="lazy" decoding="async">` : `<span class="quote-card__avatar" aria-hidden="true">${esc(initials(q.name))}</span>`}
+    <span><strong>${esc(q.name)}</strong>${q.business ? `<span>${esc(q.business)}</span>` : ''}</span></figcaption>
+</figure>`).join('\n');
+
 // Client logo marquee ("trusted by" strip): src/data/clients.json, logos are 440x264 WebP tiles.
 // The list is rendered three times so the CSS scroll can loop seamlessly; the copy is hidden from screen readers.
 const clients = fs.existsSync(path.join(SRC, 'data/clients.json')) ? JSON.parse(read('src/data/clients.json')) : [];
@@ -251,6 +261,7 @@ for (const file of pages) {
     featuredGrid: featured.map(cardHtml).join('\n'),
     totalViews: totalViewsLabel,
     clientStrip: clientStripHtml,
+    testimonials: testimonialsHtml,
     packagesMonthly,
     packagesOther,
     packagesCompact,

@@ -94,3 +94,24 @@
   .deco__shape{animation:none}
   .reveal{transform:none}
 }
+
+/* Testimonials: quote cards, 3 across on desktop, swipeable on phones */
+.quotes{display:grid;gap:clamp(1rem,.6rem + 1.4vw,1.75rem);grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.quote-card{position:relative;display:flex;flex-direction:column;margin:0;padding:clamp(1.4rem,1.1rem + 1vw,2rem);border-radius:20px;background:#fff;
+  border:1px solid rgba(56,58,60,.10);box-shadow:8px 9px 0 var(--pink),0 24px 44px -26px rgba(31,32,34,.4);transition:transform .6s var(--ease-spring)}
+.quote-card:nth-child(2){box-shadow:8px 9px 0 var(--cyan),0 24px 44px -26px rgba(31,32,34,.4)}
+.quote-card:hover{transform:translateY(-4px) rotate(-.6deg)}
+.quote-card__mark{position:absolute;top:-.35em;right:.9rem;font:700 6rem/1 var(--font-display);color:var(--cyan);opacity:.9;text-shadow:3px 3px 0 var(--pink)}
+.quote-card blockquote{margin:0;flex:1}
+.quote-card__headline{margin:0 0 .7rem;padding-right:2.5rem;font:700 clamp(1.15rem,1rem + .5vw,1.35rem)/1.3 var(--font-display);color:var(--ink)}
+.quote-card__body{margin:0;color:var(--slate);font-size:.97rem}
+.quote-card figcaption{display:flex;align-items:center;gap:.75rem;margin-top:1.3rem;padding-top:1.1rem;border-top:1px solid var(--line)}
+.quote-card figcaption img{flex:none;width:64px;height:38px;border-radius:8px;box-shadow:0 0 0 1px rgba(56,58,60,.12)}
+.quote-card__avatar{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--charcoal);color:var(--cyan);font:700 .95rem/1 var(--font-display)}
+.quote-card figcaption strong{display:block;font-family:var(--font-display);color:var(--ink)}
+.quote-card figcaption span span{display:block;font-size:var(--step--1);color:var(--slate)}
+@media (max-width:859px){
+  .quotes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * clamp(1.25rem,4vw,2.5rem));padding:2.2rem clamp(1.25rem,4vw,2.5rem) 1.5rem;margin-top:-1.7rem;scrollbar-width:none}
+  .quotes::-webkit-scrollbar{display:none}
+  .quote-card{flex:0 0 84%;scroll-snap-align:center}
+}

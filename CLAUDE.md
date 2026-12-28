@@ -252,3 +252,8 @@ Each portfolio.json item can carry `views` and `likes` (the owner's Instagram nu
 views, shows a "14.9K views · 181 likes" pill on cards with 1,000+ views (rounded down), and exposes `{{totalViews}}`
 (e.g. "60K+", rounded down to the nearest 10K). The owner chose NOT to show a total on the pages, so it is unused.
 The 3 items with `"featured": true` are the ones on home + /start: pick the highest-view reels.
+
+## Testimonials
+`src/data/testimonials.json` (headline + quote, name, business, optional logo tile). Rendered by build.js into
+`{{> testimonials}}`, placed right after the featured reels on home and /start. Quotes are the clients' own words
+from their messages: never reword them; "…" marks a trim. Cards swipe sideways on phones, 3 across on desktop.
