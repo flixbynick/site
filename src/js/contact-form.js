@@ -14,6 +14,19 @@
     status.focus();
   }
 
+  // Package interest: from /contact?package=Growth, or a [data-package] link on the same page (/start)
+  var pkgNote = form.querySelector('.form__package');
+  function setPackage(name) {
+    if (!name || !form.elements['package']) return;
+    form.elements['package'].value = name;
+    if (pkgNote) { pkgNote.querySelector('strong').textContent = name; pkgNote.hidden = false; }
+  }
+  try { setPackage(new URLSearchParams(location.search).get('package')); } catch (err) { /* ignore */ }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-package]');
+    if (a && a.getAttribute('href') === '#form') setPackage(a.getAttribute('data-package'));
+  });
+
   // Require at least one service checkbox
   var services = form.querySelectorAll('input[name="services"]');
   function checkServices() {

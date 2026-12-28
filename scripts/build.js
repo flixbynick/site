@@ -162,6 +162,28 @@ if (heroVideoVersion && !fs.existsSync(path.join(ROOT, 'public/images/hero-poste
   warnings.push('public/videos/hero.mp4 has no public/images/hero-poster.webp (blank phone until the video loads)');
 }
 const featured = portfolio.filter((i) => i.featured).slice(0, 3);
+// Packages / pricing: src/data/packages.json → full cards (/packages) and a compact list (/start).
+const packages = fs.existsSync(path.join(SRC, 'data/packages.json')) ? JSON.parse(read('src/data/packages.json')) : [];
+function packageCard(p) {
+  const cls = ['pkg', p.featured ? 'pkg--featured' : '', p.group === 'other' ? 'pkg--side' : ''].filter(Boolean).join(' ');
+  return `<article class="${cls}" id="pkg-${esc(p.id)}"${p.group === 'monthly' ? ' data-tilt="4"' : ''}>
+  ${p.badge ? `<span class="pkg__badge">${esc(p.badge)}</span>` : ''}${p.eyebrow ? `<p class="eyebrow">${esc(p.eyebrow)}</p>` : ''}
+  <h3 class="pkg__name">${esc(p.name)}</h3>
+  <p class="pkg__price">${p.from ? '<span class="pkg__from">from</span> ' : ''}<strong>${esc(p.price)}</strong><span class="pkg__unit">${esc(p.unit)}</span></p>
+  ${p.setup ? `<p class="pkg__setup">${esc(p.setup)}</p>` : ''}
+  <p class="pkg__tagline">${esc(p.tagline)}</p>
+  <ul class="pkg__list">${p.includes.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
+  ${p.note ? `<p class="pkg__note">${esc(p.note)}</p>` : ''}
+  <a class="btn ${p.featured ? 'btn--primary' : 'btn--ghost'} pkg__cta" href="/contact?package=${encodeURIComponent(p.name)}" data-package="${esc(p.name)}">${p.group === 'other' && p.id === 'starter-shoot' ? 'Book a Starter Shoot' : `Talk about ${esc(p.name)}`}</a>
+</article>`;
+}
+const packagesMonthly = packages.filter((p) => p.group === 'monthly').map(packageCard).join('\n');
+const packagesOther = packages.filter((p) => p.group !== 'monthly').map(packageCard).join('\n');
+const packagesCompact = packages.map((p) => `<li class="pkg-row${p.featured ? ' pkg-row--featured' : ''}">
+  <a href="#form" data-package="${esc(p.name)}"><span class="pkg-row__name">${esc(p.name)}${p.badge ? ` <em>${esc(p.badge)}</em>` : ''}</span>
+  <span class="pkg-row__price">${p.from ? 'from ' : ''}${esc(p.price)}<small>${esc(p.unit)}</small></span>
+  <span class="pkg-row__desc">${esc(p.tagline)}</span></a></li>`).join('\n');
+
 // Client logo marquee ("trusted by" strip): src/data/clients.json, logos are 440x264 WebP tiles.
 // The list is rendered three times so the CSS scroll can loop seamlessly; the copy is hidden from screen readers.
 const clients = fs.existsSync(path.join(SRC, 'data/clients.json')) ? JSON.parse(read('src/data/clients.json')) : [];
@@ -192,6 +214,9 @@ for (const file of pages) {
     portfolioFilters: filtersHtml(portfolio),
     featuredGrid: featured.map(cardHtml).join('\n'),
     clientStrip: clientStripHtml,
+    packagesMonthly,
+    packagesOther,
+    packagesCompact,
     smsHref,
     // Hero reel: present when public/videos/hero.mp4 exists; value = content hash for cache-busting
     heroVideo: heroVideoVersion,

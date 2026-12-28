@@ -1,0 +1,86 @@
+[
+  {
+    "id": "starter",
+    "group": "monthly",
+    "name": "Starter",
+    "price": "$800",
+    "unit": "/month",
+    "tagline": "Steady, scroll-stopping content every month.",
+    "includes": [
+      "Half-day on-site shoot each month",
+      "4 edited vertical reels with captions and music",
+      "Monthly content plan: what to post and when",
+      "1 round of revisions per reel"
+    ],
+    "note": "Content only. Add ads anytime by moving up to Growth."
+  },
+  {
+    "id": "growth",
+    "group": "monthly",
+    "name": "Growth",
+    "badge": "Most popular",
+    "featured": true,
+    "price": "$2,500",
+    "unit": "/month",
+    "tagline": "Content and Meta Ads working together to bring in customers.",
+    "includes": [
+      "Full-day on-site shoot each month",
+      "8 edited vertical reels with captions and music",
+      "Meta Ads setup and management (Facebook + Instagram)",
+      "Ad creative cut from your footage",
+      "Monthly strategy check-in",
+      "1 round of revisions per reel"
+    ],
+    "note": "Ad spend is paid directly to Meta, separate from this fee."
+  },
+  {
+    "id": "full",
+    "group": "monthly",
+    "name": "Full service",
+    "from": true,
+    "price": "$5,000",
+    "unit": "/month",
+    "tagline": "For businesses ready to show up everywhere, every week.",
+    "includes": [
+      "2 on-site shoot days each month",
+      "12–15 edited vertical reels with captions and music",
+      "Meta Ads management with ongoing creative testing",
+      "Monthly performance report and strategy call",
+      "1 round of revisions per reel"
+    ],
+    "note": "Tailored to your business. Ad spend is paid directly to Meta."
+  },
+  {
+    "id": "starter-shoot",
+    "group": "other",
+    "name": "Starter Shoot",
+    "eyebrow": "Try it first",
+    "price": "$650",
+    "unit": "one-time",
+    "tagline": "The easiest way to try working together. No commitment.",
+    "includes": [
+      "One on-site shoot, up to 2 hours",
+      "3 edited vertical reels (15–45 seconds) with captions and music",
+      "Three styles: a promo, behind the scenes and a face-to-camera piece",
+      "1 round of revisions per reel, delivered within 7 days",
+      "15-minute follow-up call with a plan for what to post"
+    ]
+  },
+  {
+    "id": "ads-only",
+    "group": "other",
+    "name": "Ads Only",
+    "eyebrow": "Already have content?",
+    "price": "$750",
+    "unit": "/month",
+    "setup": "+ $450 one-time setup",
+    "tagline": "I run your Meta Ads using the photos and videos you already have.",
+    "includes": [
+      "Pixel, tracking, audience and campaign setup",
+      "Ad copy, plus your footage cut into ad formats",
+      "Weekly monitoring and optimization",
+      "Monthly report in plain language"
+    ],
+    "note": "You provide 3–4 new photos or videos each month. Recommended ad spend: $500+/month, paid directly to Meta."
+  }
+]
