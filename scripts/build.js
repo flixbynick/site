@@ -179,10 +179,25 @@ function packageCard(p) {
 }
 const packagesMonthly = packages.filter((p) => p.group === 'monthly').map(packageCard).join('\n');
 const packagesOther = packages.filter((p) => p.group !== 'monthly').map(packageCard).join('\n');
-const packagesCompact = packages.map((p) => `<li class="pkg-row${p.featured ? ' pkg-row--featured' : ''}">
-  <a href="#form" data-package="${esc(p.name)}"><span class="pkg-row__name">${esc(p.name)}${p.badge ? ` <em>${esc(p.badge)}</em>` : ''}</span>
-  <span class="pkg-row__price">${p.from ? 'from ' : ''}${esc(p.price)}<small>${esc(p.unit)}</small></span>
-  <span class="pkg-row__desc">${esc(p.tagline)}</span></a></li>`).join('\n');
+// /start: tap-to-expand plan tiles. Featured plan first (wide on phones); each tile's details panel opens in place.
+const tileOrder = [...packages.filter((p) => p.featured), ...packages.filter((p) => !p.featured)];
+const packagesCompact = tileOrder.map((p) => `<li class="plan${p.featured ? ' plan--featured' : ''}">
+  <button class="plan__head" type="button" aria-expanded="false" aria-controls="plan-${esc(p.id)}">
+    ${p.badge ? `<span class="plan__badge">${esc(p.badge)}</span>` : ''}
+    <span class="plan__name">${esc(p.name)}</span>
+    <span class="plan__price">${p.from ? '<small class="plan__from">from</small> ' : ''}${esc(p.price)}<small>${esc(p.unit)}</small></span>
+    ${p.setup ? `<span class="plan__setup">${esc(p.setup)}</span>` : ''}
+    <span class="plan__toggle" aria-hidden="true"></span>
+  </button>
+  <div class="plan__panel" id="plan-${esc(p.id)}" role="region" aria-label="${esc(p.name)} details">
+    <div class="plan__inner">
+      <p class="plan__tagline">${esc(p.tagline)}</p>
+      <ul class="plan__list">${p.includes.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
+      ${p.note ? `<p class="plan__note">${esc(p.note)}</p>` : ''}
+      <a class="btn btn--primary btn--sm plan__cta" href="#form" data-package="${esc(p.name)}" tabindex="-1">Choose ${esc(p.name)}</a>
+    </div>
+  </div>
+</li>`).join('\n');
 
 // Client logo marquee ("trusted by" strip): src/data/clients.json, logos are 440x264 WebP tiles.
 // The list is rendered three times so the CSS scroll can loop seamlessly; the copy is hidden from screen readers.

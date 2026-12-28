@@ -83,7 +83,7 @@ flixbynick-site/
 │   │   └── portfolio.js      ← portfolio: category filter + click-to-load embeds
 │   └── data/
 │       ├── clients.json      ← client names + logo tiles for the logo marquee
-│       ├── packages.json     ← pricing packages (cards on /packages, compact list on /start)
+│       ├── packages.json     ← pricing packages (cards on /packages, tap-to-expand tiles on /start)
 │       └── portfolio.json    ← portfolio items (see "Adding portfolio media")
 └── public/                   ← copied as-is into dist/
     ├── _headers              ← Cloudflare Pages cache + security headers
@@ -243,6 +243,6 @@ Long videos belong on YouTube/Vimeo via `embed`, which loads the player only on 
 ## Packages / pricing
 Prices and "what's included" live in `src/data/packages.json` (group "monthly" = the 3-card row,
 "other" = Starter Shoot + Ads Only). build.js renders `{{{packagesMonthly}}}`, `{{{packagesOther}}}` (on
-/packages) and `{{{packagesCompact}}}` (the tap-to-form price list on /start). Terms copy is in
+/packages) and `{{{packagesCompact}}}` (tap-to-expand plan tiles on /start; toggle logic in start.js, one open at a time; on desktop the tiles use display:contents so the open panel drops below the row). Terms copy is in
 `src/partials/package-terms.html`. Plan buttons link to `/contact?package=<name>` (or `#form` with
 `data-package` on /start); contact-form.js fills the hidden `package` field and shows "Interested in: …".
