@@ -31,4 +31,11 @@
       localStorage.setItem(KEY, JSON.stringify(data));
     }
   } catch (e) { /* storage blocked — fine, form still works */ }
+
+  // Direct-contact taps (Text me / Call / Email) count as Meta "Contact" events, so ads can learn
+  // from people who skip the form. fbq only exists on the live domain (see partials/pixel.html).
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-track]');
+    if (a && typeof window.fbq === 'function') window.fbq('track', 'Contact', { content_name: a.getAttribute('data-track') });
+  });
 })();

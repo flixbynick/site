@@ -51,6 +51,7 @@ flixbynick-site/
 │   │   ├── head.html         ← meta/SEO/OG tags, font preloads, stylesheet
 │   │   ├── pixel.html        ← Meta Pixel base code (only output if metaPixelId is set)
 │   │   ├── header.html       ← logo + nav (+ mobile menu button); `landing: true` pages get logo + phone + one CTA
+│   │   ├── client-strip.html ← "Trusted by local businesses" names (from portfolio.json clients)
 │   │   ├── hero-phone.html   ← 3D phone with the hero reel + floating chips (home + /start)
 │   │   ├── footer.html
 │   │   ├── cta-band.html     ← "Ready for content…" call-to-action strip
@@ -70,7 +71,8 @@ flixbynick-site/
 │   │   │                        Tune strength with the --atmo-* tokens at the top
 │   │   ├── 09-depth.css    ← 3D below the hero: floating shapes (injected by motion.js), angled dark band,
 │   │   │                      layered card content, featured-reel stage, glass values/steps
-│   │   └── 10-landing.css  ← /start ad page: landing header actions, trust list, sticky mobile CTA
+│   │   └── 10-landing.css  ← /start ad page + conversion helpers: landing header, trust list, sticky mobile
+│   │                          CTA (Text + form), text-me buttons, client strip, short-form styles
 │   ├── js/                   ← copied to dist/assets/js/, loaded with defer
 │   │   ├── site.js           ← every page: mobile nav + ad attribution (UTM/fbclid) capture
 │   │   ├── motion.js         ← every page: scroll reveals, [data-tilt] 3D pointer tilt, header shadow
@@ -138,8 +140,7 @@ Flow:
 2. `contact-form.js` validates, copies attribution into the form's hidden inputs, then POSTs
    **multipart form data** (same form on /contact and /start; `landing_page` tells them apart) to `formEndpoint`. Any 2xx response counts as success. Without JavaScript
    the form posts natively to the same endpoint (Web3Forms then redirects to `/thank-you`). Fields:
-   `name, business, email, phone, industry, city, services, timeline, goal,
-   preferred_contact, consent, event_id, submitted_at, utm_source, utm_medium, utm_campaign,
+   `name, phone, business, services, consent (hidden: agreed by submitting, disclosure under the button), event_id, submitted_at, utm_source, utm_medium, utm_campaign,
    utm_content, utm_term, fbclid, landing_page, referrer` (+ Web3Forms fields when a key is set).
 3. On success → `/thank-you`, where `lead.js` fires `fbq('track','Lead', {}, {eventID})`.
    The Lead event fires only after a real submission (not on refresh or a direct visit). Use the
@@ -147,7 +148,12 @@ Flow:
 4. `event_id` is sent with both the form data and the pixel event, so a server-side Conversions
    API event sent later by your CRM/Zapier with the same `event_id` will be de-duplicated.
 
-Qualifying questions (timeline, industry, city; budget is discussed on the call, not asked) live in `partials/lead-form.html`.
+The form is deliberately short (name, phone, business, services) to convert mobile ad traffic; timeline, budget,
+city and goals are covered on the follow-up call. It lives in `partials/lead-form.html`.
+
+Direct contact: `smsHref` (built from `phoneHref`) opens the visitor's messages app with a starter note.
+Any link with `data-track="text|call|email"` fires a Meta `Contact` event (site.js), so ads also learn
+from people who skip the form. `{{> client-strip}}` shows the client names from portfolio.json (home + /start).
 Changing a field's `name` changes the key your CRM receives. Spam protection: hidden honeypot
 field `company_website`.
 

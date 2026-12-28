@@ -15,8 +15,9 @@ scripts: contact-form, portfolio, hero, start
       <p class="lead">I'm Nick. I film, edit and run Meta Ads for local businesses, so you get content people actually watch and ads that bring them through your door.</p>
       <div class="hero__actions">
         <a class="btn btn--primary btn--lg" href="#form">Get my game plan</a>
-        <a class="btn btn--ghost btn--lg" href="tel:{{phoneHref}}">Call or text {{phone}}</a>
+        <a class="btn btn--ghost btn--lg btn--icon" href="{{smsHref}}" data-track="text"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Text me</a>
       </div>
+      <p class="hero__call">Prefer to talk? Call <a href="tel:{{phoneHref}}" data-track="call">{{phone}}</a></p>
       <ul class="trust-list">
         <li>Local to Eugene–Springfield</li>
         <li>One person from shoot to ad</li>
@@ -26,6 +27,8 @@ scripts: contact-form, portfolio, hero, start
 {{> hero-phone}}
   </div>
 </section>
+
+{{> client-strip}}
 
 <section class="section">
   <div class="container">
@@ -60,14 +63,17 @@ scripts: contact-form, portfolio, hero, start
       <p class="eyebrow">Get started</p>
       <h2 style="font-size:var(--step-3)">Let's get your business <span class="text-3d">seen.</span></h2>
       <ol class="steps">
-        <li><h3>Send your details</h3><p>Takes about a minute. The more I know, the better the ideas.</p></li>
+        <li><h3>Send your details</h3><p>Four quick questions. Takes about 30 seconds.</p></li>
         <li><h3>I reach out personally</h3><p>A call or text from me to talk through your goals.</p></li>
         <li><h3>Get a game plan</h3><p>A clear recommendation for content and ads, with pricing built around your goals.</p></li>
       </ol>
       <div class="contact-direct">
-        <p>Rather talk now?</p>
-        <p><a href="tel:{{phoneHref}}">Call or text {{phone}}</a></p>
-        <p><a href="mailto:{{email}}">{{email}}</a></p>
+        <p>Rather skip the form?</p>
+        <div class="direct-actions">
+          <a class="btn btn--primary btn--icon" href="{{smsHref}}" data-track="text"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Text me</a>
+          <a class="btn btn--ghost" href="tel:{{phoneHref}}" data-track="call">Call {{phone}}</a>
+        </div>
+        <p><a href="mailto:{{email}}" data-track="email">{{email}}</a></p>
       </div>
     </aside>
 
@@ -79,4 +85,7 @@ scripts: contact-form, portfolio, hero, start
   </div>
 </section>
 
-<a class="sticky-cta" href="#form">Get my game plan</a>
+<div class="sticky-cta">
+  <a class="sticky-cta__text" href="{{smsHref}}" data-track="text" aria-label="Text Nick"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Text</a>
+  <a class="sticky-cta__main" href="#form">Get my game plan</a>
+</div>

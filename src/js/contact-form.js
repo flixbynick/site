@@ -64,7 +64,7 @@
       })
       .catch(function () {
         button.disabled = false;
-        button.textContent = 'Send my project details';
+        button.textContent = 'Get my game plan';
         showError('Something went wrong sending your details. Please try again in a moment' +
           (form.getAttribute('data-email') ? ', or email ' + form.getAttribute('data-email') + '.' : '.'));
       });

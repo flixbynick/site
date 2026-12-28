@@ -162,6 +162,12 @@ if (heroVideoVersion && !fs.existsSync(path.join(ROOT, 'public/images/hero-poste
   warnings.push('public/videos/hero.mp4 has no public/images/hero-poster.webp (blank phone until the video loads)');
 }
 const featured = portfolio.filter((i) => i.featured).slice(0, 3);
+// Client names for the "trusted by" strip, in portfolio order, no duplicates
+const clientNames = [...new Set(portfolio.map((i) => i.client).filter(Boolean))];
+const clientStripHtml = clientNames.map((n) => `<li>${esc(n)}</li>`).join('');
+// "Text me" link: opens the visitor's messages app with a starter note (sms: works on iOS + Android)
+const smsHref = config.phoneHref
+  ? `sms:${config.phoneHref}?&body=${encodeURIComponent("Hi Nick! I'm interested in video for my business.")}` : '';
 const pages = fs.readdirSync(path.join(SRC, 'pages')).filter((f) => f.endsWith('.html'));
 const sitemap = [];
 
@@ -183,6 +189,8 @@ for (const file of pages) {
     portfolioGrid: portfolio.map(cardHtml).join('\n'),
     portfolioFilters: filtersHtml(portfolio),
     featuredGrid: featured.map(cardHtml).join('\n'),
+    clientStrip: clientStripHtml,
+    smsHref,
     // Hero reel: present when public/videos/hero.mp4 exists; value = content hash for cache-busting
     heroVideo: heroVideoVersion,
     noHeroVideo: !heroVideoVersion,

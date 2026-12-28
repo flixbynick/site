@@ -22,3 +22,34 @@
 }
 /* Keep the ad page calm on phones: no floating shapes behind the text */
 @media (max-width:760px){.page-start .deco{display:none}}
+
+/* ===== Conversion helpers (all pages): text-me buttons, client strip, short form ===== */
+.btn--icon{display:inline-flex;align-items:center;gap:.5rem}
+.btn--icon svg{flex:none;width:18px;height:18px}
+.hero__call{margin:.9rem 0 0;color:var(--on-dark-muted);font-size:var(--step--1)}
+.hero__call a{color:var(--white);font-weight:600}
+.direct-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0 .9rem}
+
+/* "Trusted by" strip of client names */
+.client-strip{position:relative;z-index:1;padding-block:clamp(1.4rem,1rem + 1.5vw,2.2rem);background:#fff;border-bottom:1px solid var(--line)}
+.ticker + .client-strip,.hero + .client-strip{padding-top:calc(clamp(1.4rem,1rem + 1.5vw,2.2rem) + 20px)}
+.client-strip__inner{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.75rem}
+.client-strip__label{margin:0;font:600 var(--step--1)/1.2 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--slate)}
+.client-strip__list{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;list-style:none;margin:0;padding:0}
+.client-strip__list li{font:600 clamp(.95rem,.9rem + .3vw,1.15rem)/1.2 var(--font-display);color:var(--charcoal);display:flex;align-items:center;gap:.55rem}
+.client-strip__list li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--pink)}
+.client-strip__list li:nth-child(even)::before{background:var(--cyan)}
+
+/* Short form: submit + fine print */
+.form__submit{width:100%}
+.form .options{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+.form__fine{margin:.75rem 0 0;font-size:var(--step--1);color:var(--slate);line-height:1.5}
+
+/* Sticky mobile bar now holds two actions */
+@media (max-width:760px){
+  .sticky-cta{gap:.5rem;padding:0;background:none;box-shadow:none;min-height:0}
+  .sticky-cta a{display:flex;align-items:center;justify-content:center;gap:.4rem;min-height:54px;border-radius:999px;font:700 1.05rem/1 var(--font-display);text-decoration:none;color:var(--ink);box-shadow:4px 5px 0 var(--pink),0 18px 30px -12px rgba(0,0,0,.45)}
+  .sticky-cta__text{flex:0 0 auto;padding:0 1.2rem;background:#fff}
+  .sticky-cta__text svg{width:18px;height:18px}
+  .sticky-cta__main{flex:1;background:var(--cyan)}
+}
