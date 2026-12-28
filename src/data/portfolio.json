@@ -5,27 +5,31 @@
     "aspect": "vertical",
     "description": "A quick hello from behind the camera.",
     "type": "instagram",
-    "url": "https://www.instagram.com/p/DdSYelyhqfM/"
+    "url": "https://www.instagram.com/p/DdSYelyhqfM/",
+    "views": 4500,
+    "likes": 189
   },
   {
     "title": "Pediatric dentist promo",
     "category": "ads",
     "aspect": "vertical",
-    "featured": true,
     "client": "Oakmont Kids Pediatric Dentistry",
     "description": "A warm, kid-friendly promo that introduces parents to the practice and makes the dentist feel a little less scary.",
     "type": "instagram",
-    "url": "https://www.instagram.com/p/DeH2ySHPm0w/"
+    "url": "https://www.instagram.com/p/DeH2ySHPm0w/",
+    "views": 2500,
+    "likes": 34
   },
   {
     "title": "Christmas light installation ad",
     "category": "ads",
     "aspect": "vertical",
-    "featured": true,
     "client": "Soft Wash Pros",
     "description": "The owner walks viewers through the Christmas light install, step by step, so homeowners know exactly what they're getting.",
     "type": "instagram",
-    "url": "https://www.instagram.com/p/Dfz2ANfBvSA/"
+    "url": "https://www.instagram.com/p/Dfz2ANfBvSA/",
+    "views": 693,
+    "likes": 10
   },
   {
     "title": "Local's Donuts promo",
@@ -35,16 +39,21 @@
     "client": "Local's Donuts",
     "description": "A sweet, fast-paced promo made to get people through the door.",
     "type": "instagram",
-    "url": "https://www.instagram.com/p/DctXgydBD3a/"
+    "url": "https://www.instagram.com/p/DctXgydBD3a/",
+    "views": 8100,
+    "likes": 131
   },
   {
     "title": "Megan's CrossFit journey",
     "category": "stories",
     "aspect": "vertical",
+    "featured": true,
     "client": "CrossFit The Way",
     "description": "A member story: Megan shares her CrossFit journey in her own words and shows what the gym's community is all about.",
     "type": "instagram",
-    "url": "https://www.instagram.com/p/DchVYfbPxWX/"
+    "url": "https://www.instagram.com/p/DchVYfbPxWX/",
+    "views": 10800,
+    "likes": 288
   },
   {
     "title": "Barbershop hype video",
@@ -53,15 +62,42 @@
     "client": "Renegade Barber Co.",
     "description": "A funny, high-energy promo that puts the shop's personality front and center.",
     "type": "instagram",
-    "url": "https://www.instagram.com/p/DdKELfyBAa7/"
+    "url": "https://www.instagram.com/p/DdKELfyBAa7/",
+    "views": 3900,
+    "likes": 171
   },
   {
     "title": "Basketball team interviews",
     "category": "stories",
     "aspect": "vertical",
+    "featured": true,
     "client": "Bushnell Men's Basketball",
     "description": "Quick, fun player interviews that show off the team's personalities off the court.",
     "type": "instagram",
-    "url": "https://www.instagram.com/p/Decef-tvF-4/"
+    "url": "https://www.instagram.com/p/Decef-tvF-4/",
+    "views": 14900,
+    "likes": 181
+  },
+  {
+    "title": "Team dance video",
+    "category": "reels",
+    "aspect": "vertical",
+    "client": "Soft Wash Pros",
+    "description": "The Soft Wash Pros crew shows off their fun side with a team dance.",
+    "type": "instagram",
+    "url": "https://www.instagram.com/reel/DdotYLaDxsS/",
+    "views": 5300,
+    "likes": 159
+  },
+  {
+    "title": "Coffee shop reel",
+    "category": "reels",
+    "aspect": "vertical",
+    "client": "Soko Coffee",
+    "description": "A short reel for a local coffee shop.",
+    "type": "instagram",
+    "url": "https://www.instagram.com/reel/DcmUUR3ymvm/",
+    "views": 2000,
+    "likes": 41
   }
 ]

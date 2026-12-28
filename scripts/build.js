@@ -81,12 +81,27 @@ function mediaHtml(item) {
   return `<div class="media ${ratio}"><video controls playsinline preload="none"${poster} aria-label="${label}"><source src="${esc(item.src)}" type="video/mp4"></video></div>`;
 }
 
+// 18240 -> "18.2K" (rounded down, never up), 693 -> "693"
+function fmtCount(n) {
+  if (n < 1000) return String(n);
+  const k = Math.floor(n / 100) / 10;
+  return `${String(k).replace(/\.0$/, '')}K`;
+}
+const EYE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>';
+const HEART_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="currentColor"/></svg>';
+// Social-proof numbers on a card; only shown once a reel passes 1,000 views.
+function statsHtml(item) {
+  if (!item.views || item.views < 1000) return '';
+  const likes = item.likes ? `<span>${HEART_ICON}${fmtCount(item.likes)} likes</span>` : '';
+  return `<p class="work-card__stats"><span>${EYE_ICON}${fmtCount(item.views)} views</span>${likes}</p>`;
+}
+
 function cardHtml(item) {
   const client = item.client ? `<p class="work-card__client">${esc(item.client)}</p>` : '';
   const desc = item.description ? `<p class="work-card__desc">${esc(item.description)}</p>` : '';
   return `<article class="work-card" data-category="${esc(item.category)}">
   ${mediaHtml(item)}
-  <div class="work-card__body"><p class="eyebrow">${esc(categoryLabel(item.category))}</p><h3 class="work-card__title">${esc(item.title)}</h3>${client}${desc}</div>
+  <div class="work-card__body">${statsHtml(item)}<p class="eyebrow">${esc(categoryLabel(item.category))}</p><h3 class="work-card__title">${esc(item.title)}</h3>${client}${desc}</div>
 </article>`;
 }
 
@@ -161,7 +176,13 @@ const heroVideoVersion = fs.existsSync(heroVideoPath)
 if (heroVideoVersion && !fs.existsSync(path.join(ROOT, 'public/images/hero-poster.webp'))) {
   warnings.push('public/videos/hero.mp4 has no public/images/hero-poster.webp (blank phone until the video loads)');
 }
+// Reels are ordered by Instagram views (most first); the 3 "featured" ones show on home + /start.
+// views/likes come from the owner's Instagram numbers; update them in portfolio.json as they grow.
+const byViews = (a, b) => (b.views || 0) - (a.views || 0);
+portfolio.sort(byViews);
 const featured = portfolio.filter((i) => i.featured).slice(0, 3);
+const totalViews = portfolio.reduce((s, i) => s + (i.views || 0), 0);
+const totalViewsLabel = totalViews >= 10000 ? `${Math.floor(totalViews / 10000) * 10}K+` : fmtCount(totalViews);
 // Packages / pricing: src/data/packages.json → full cards (/packages) and a compact list (/start).
 const packages = fs.existsSync(path.join(SRC, 'data/packages.json')) ? JSON.parse(read('src/data/packages.json')) : [];
 function packageCard(p) {
@@ -228,6 +249,7 @@ for (const file of pages) {
     portfolioGrid: portfolio.map(cardHtml).join('\n'),
     portfolioFilters: filtersHtml(portfolio),
     featuredGrid: featured.map(cardHtml).join('\n'),
+    totalViews: totalViewsLabel,
     clientStrip: clientStripHtml,
     packagesMonthly,
     packagesOther,

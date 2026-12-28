@@ -246,3 +246,9 @@ Prices and "what's included" live in `src/data/packages.json` (group "monthly" =
 /packages) and `{{{packagesCompact}}}` (tap-to-expand plan tiles on /start; toggle logic in start.js, one open at a time; on desktop the tiles use display:contents so the open panel drops below the row). Terms copy is in
 `src/partials/package-terms.html`. Plan buttons link to `/contact?package=<name>` (or `#form` with
 `data-package` on /start); contact-form.js fills the hidden `package` field and shows "Interested in: …".
+
+## Reel stats (social proof)
+Each portfolio.json item can carry `views` and `likes` (the owner's Instagram numbers). build.js sorts reels by
+views, shows a "14.9K views · 181 likes" pill on cards with 1,000+ views (rounded down), and exposes `{{totalViews}}`
+(e.g. "50K+", rounded down to the nearest 10K) used in the reel intros on home, /start and /portfolio.
+The 3 items with `"featured": true` are the ones on home + /start: pick the highest-view reels.
