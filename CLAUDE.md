@@ -44,6 +44,8 @@ flixbynick-site/
 │   │   ├── start.html        ← UNLISTED Meta Ads landing page (/start): no menu, video + reels + form;
 │   │   │                        noindex, not in sitemap, not linked from any page
 │   │   ├── thank-you.html    ← post-submit page; fires the Meta "Lead" event (noindex)
+│   │   ├── videography.html, meta-ads.html, social-media-marketing.html ← service pages (linked from the
+│   │   │                        home "What I do" headings + footer; Service JSON-LD inline)
 │   │   ├── privacy.html      ← starter privacy policy (needed for Meta Pixel use)
 │   │   └── 404.html
 │   ├── partials/             ← shared pieces, included with {{> name}}
