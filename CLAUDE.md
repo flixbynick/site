@@ -256,4 +256,4 @@ The 3 items with `"featured": true` are the ones on home + /start: pick the high
 ## Testimonials
 `src/data/testimonials.json` (headline + quote, name, business, optional logo tile). Rendered by build.js into
 `{{> testimonials}}`, placed right after the featured reels on home and /start. Quotes are the clients' own words
-from their messages: never reword them; "…" marks a trim. Cards swipe sideways on phones, 3 across on desktop.
+from their messages: never reword them; "…" marks a trim. Cards swipe sideways on phones, 2×2 grid on tablets and desktop.

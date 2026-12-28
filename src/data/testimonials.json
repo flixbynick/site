@@ -7,16 +7,23 @@
     "logo": "images/clients/crossfit-the-way.webp"
   },
   {
-    "headline": "Far better than who we used before!",
-    "quote": "These look great! You can tell you have great experience and know what you are doing!",
-    "name": "Joy Turner",
-    "business": "Owner, Joyful Living Behavioral Health",
-    "logo": "images/clients/joyful-living.webp"
+    "headline": "The quick turnaround is so awesome!",
+    "quote": "These are all so great. I am very impressed and really have enjoyed working with you…",
+    "name": "Karen Lyons",
+    "business": "Marketing, Oakmont Kids Pediatric Dentistry",
+    "logo": "images/clients/oakmont-kids.webp"
   },
   {
     "headline": "Not sure I could dream it better.",
     "quote": "Have already picked up 2 connections because of the social media… 2 have reached out and potentially one new client and a referral source.",
     "name": "Eddie Alexander",
     "business": "Mortgage Loan Officer, OMT Mortgage"
+  },
+  {
+    "headline": "Far better than who we used before!",
+    "quote": "These look great! You can tell you have great experience and know what you are doing!",
+    "name": "Joy Turner",
+    "business": "Owner, Joyful Living Behavioral Health",
+    "logo": "images/clients/joyful-living.webp"
   }
 ]

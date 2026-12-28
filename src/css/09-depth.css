@@ -96,10 +96,11 @@
 }
 
 /* Testimonials: quote cards, 3 across on desktop, swipeable on phones */
-.quotes{display:grid;gap:clamp(1rem,.6rem + 1.4vw,1.75rem);grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.quotes{display:grid;gap:clamp(1rem,.6rem + 1.4vw,1.5rem);grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2.4rem;align-items:stretch}
+
 .quote-card{position:relative;display:flex;flex-direction:column;margin:0;padding:clamp(1.4rem,1.1rem + 1vw,2rem);border-radius:20px;background:#fff;
   border:1px solid rgba(56,58,60,.10);box-shadow:8px 9px 0 var(--pink),0 24px 44px -26px rgba(31,32,34,.4);transition:transform .6s var(--ease-spring)}
-.quote-card:nth-child(2){box-shadow:8px 9px 0 var(--cyan),0 24px 44px -26px rgba(31,32,34,.4)}
+.quote-card:nth-child(4n+2),.quote-card:nth-child(4n+3){box-shadow:8px 9px 0 var(--cyan),0 24px 44px -26px rgba(31,32,34,.4)}
 .quote-card:hover{transform:translateY(-4px) rotate(-.6deg)}
 .quote-card__mark{position:absolute;top:-.35em;right:.9rem;font:700 6rem/1 var(--font-display);color:var(--cyan);opacity:.9;text-shadow:3px 3px 0 var(--pink)}
 .quote-card blockquote{margin:0;flex:1}
