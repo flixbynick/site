@@ -99,5 +99,27 @@
     "url": "https://www.instagram.com/reel/DcmUUR3ymvm/",
     "views": 2000,
     "likes": 41
+  },
+  {
+    "title": "Pizza shop reel",
+    "category": "reels",
+    "aspect": "vertical",
+    "client": "Bellizzi's Pizza",
+    "description": "A short reel for a local pizza shop.",
+    "type": "instagram",
+    "url": "https://www.instagram.com/reel/Dcws8dbhtaL/",
+    "views": 3200,
+    "likes": 102
+  },
+  {
+    "title": "Basketball team reel",
+    "category": "reels",
+    "aspect": "vertical",
+    "client": "Bushnell Men's Basketball",
+    "description": "A short reel for the Bushnell men's basketball team.",
+    "type": "instagram",
+    "url": "https://www.instagram.com/reel/DeXsbPASpxW/",
+    "views": 6500,
+    "likes": 147
   }
 ]
