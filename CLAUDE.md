@@ -250,5 +250,5 @@ Prices and "what's included" live in `src/data/packages.json` (group "monthly" =
 ## Reel stats (social proof)
 Each portfolio.json item can carry `views` and `likes` (the owner's Instagram numbers). build.js sorts reels by
 views, shows a "14.9K views · 181 likes" pill on cards with 1,000+ views (rounded down), and exposes `{{totalViews}}`
-(e.g. "50K+", rounded down to the nearest 10K) used in the reel intros on home, /start and /portfolio.
+(e.g. "60K+", rounded down to the nearest 10K). The owner chose NOT to show a total on the pages, so it is unused.
 The 3 items with `"featured": true` are the ones on home + /start: pick the highest-view reels.
