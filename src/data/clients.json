@@ -1,8 +1,13 @@
 [
   { "name": "Oakmont Kids Pediatric Dentistry", "logo": "images/clients/oakmont-kids.webp" },
   { "name": "Soft Wash Pros", "logo": "images/clients/soft-wash-pros.webp" },
+  { "name": "Joyful Living Behavioral Health", "logo": "images/clients/joyful-living.webp" },
   { "name": "Local's Donuts", "logo": "images/clients/locals-donuts.webp" },
   { "name": "Renegade Barber Co.", "logo": "images/clients/renegade-barber.webp" },
+  { "name": "Life Bible Church", "logo": "images/clients/life-bible-church.webp" },
   { "name": "CrossFit The Way", "logo": "images/clients/crossfit-the-way.webp" },
-  { "name": "Bushnell Men's Basketball", "logo": "images/clients/bushnell.webp" }
+  { "name": "Bushnell Men's Basketball", "logo": "images/clients/bushnell.webp" },
+  { "name": "Scandia Run", "logo": "images/clients/scandia-run.webp" },
+  { "name": "NE", "logo": "images/clients/ne.webp" },
+  { "name": "Shanna Chess Photography", "logo": "images/clients/shanna-chess.webp" }
 ]

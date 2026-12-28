@@ -179,9 +179,9 @@ function packageCard(p) {
 }
 const packagesMonthly = packages.filter((p) => p.group === 'monthly').map(packageCard).join('\n');
 const packagesOther = packages.filter((p) => p.group !== 'monthly').map(packageCard).join('\n');
-// /start: tap-to-expand plan tiles. Featured plan first (wide on phones); each tile's details panel opens in place.
-const tileOrder = [...packages.filter((p) => p.featured), ...packages.filter((p) => !p.featured)];
-const packagesCompact = tileOrder.map((p) => `<li class="plan${p.featured ? ' plan--featured' : ''}">
+// /start: tap-to-expand plan tiles, in packages.json order (monthly plans, then the pink-outlined "other" ways to start).
+const tileOrder = packages;
+const packagesCompact = tileOrder.map((p) => `<li class="plan${p.featured ? ' plan--featured' : ''}${p.group !== 'monthly' ? ' plan--side' : ''}">
   <button class="plan__head" type="button" aria-expanded="false" aria-controls="plan-${esc(p.id)}">
     ${p.badge ? `<span class="plan__badge">${esc(p.badge)}</span>` : ''}
     <span class="plan__name">${esc(p.name)}</span>
@@ -202,7 +202,7 @@ const packagesCompact = tileOrder.map((p) => `<li class="plan${p.featured ? ' pl
 // Client logo marquee ("trusted by" strip): src/data/clients.json, logos are 440x264 WebP tiles.
 // The list is rendered three times so the CSS scroll can loop seamlessly; the copy is hidden from screen readers.
 const clients = fs.existsSync(path.join(SRC, 'data/clients.json')) ? JSON.parse(read('src/data/clients.json')) : [];
-const clientItems = (hidden) => clients.map((c) => `<li${hidden ? ' aria-hidden="true"' : ''}><img src="/${esc(c.logo)}" width="220" height="132" alt="${hidden ? '' : esc(c.name)}" loading="lazy" decoding="async"></li>`).join('');
+const clientItems = (hidden) => clients.map((c) => `<li${hidden ? ' aria-hidden="true"' : ''}><img src="/${esc(c.logo)}" width="220" height="132" alt="${hidden ? '' : esc(c.name)}"${hidden ? ' loading="lazy"' : ''} decoding="async"></li>`).join('');
 const clientStripHtml = clients.length ? clientItems(false) + clientItems(true) + clientItems(true) : '';
 // "Text me" link: opens the visitor's messages app with a starter note (sms: works on iOS + Android)
 const smsHref = config.phoneHref
