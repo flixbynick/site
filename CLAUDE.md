@@ -51,7 +51,7 @@ flixbynick-site/
 │   │   ├── head.html         ← meta/SEO/OG tags, font preloads, stylesheet
 │   │   ├── pixel.html        ← Meta Pixel base code (only output if metaPixelId is set)
 │   │   ├── header.html       ← logo + nav (+ mobile menu button); `landing: true` pages get logo + phone + one CTA
-│   │   ├── client-strip.html ← "Trusted by local businesses" names (from portfolio.json clients)
+│   │   ├── client-strip.html ← "Trusted by local businesses" scrolling logo marquee (data/clients.json)
 │   │   ├── hero-phone.html   ← 3D phone with the hero reel + floating chips (home + /start)
 │   │   ├── footer.html
 │   │   ├── cta-band.html     ← "Ready for content…" call-to-action strip
@@ -82,6 +82,7 @@ flixbynick-site/
 │   │   ├── lead.js           ← thank-you page: fires fbq('track','Lead') once
 │   │   └── portfolio.js      ← portfolio: category filter + click-to-load embeds
 │   └── data/
+│       ├── clients.json      ← client names + logo tiles for the logo marquee
 │       └── portfolio.json    ← portfolio items (see "Adding portfolio media")
 └── public/                   ← copied as-is into dist/
     ├── _headers              ← Cloudflare Pages cache + security headers
@@ -153,7 +154,8 @@ city and goals are covered on the follow-up call. It lives in `partials/lead-for
 
 Direct contact: `smsHref` (built from `phoneHref`) opens the visitor's messages app with a starter note.
 Any link with `data-track="text|call|email"` fires a Meta `Contact` event (site.js), so ads also learn
-from people who skip the form. `{{> client-strip}}` shows the client names from portfolio.json (home + /start).
+from people who skip the form. `{{> client-strip}}` is a scrolling client-logo marquee (home + /start) built from `src/data/clients.json`
+(name + logo). Logo tiles are 440×264 WebP in `public/images/clients/`, each on its own logo background color.
 Changing a field's `name` changes the key your CRM receives. Spam protection: hidden honeypot
 field `company_website`.
 

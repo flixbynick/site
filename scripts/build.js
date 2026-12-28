@@ -162,9 +162,11 @@ if (heroVideoVersion && !fs.existsSync(path.join(ROOT, 'public/images/hero-poste
   warnings.push('public/videos/hero.mp4 has no public/images/hero-poster.webp (blank phone until the video loads)');
 }
 const featured = portfolio.filter((i) => i.featured).slice(0, 3);
-// Client names for the "trusted by" strip, in portfolio order, no duplicates
-const clientNames = [...new Set(portfolio.map((i) => i.client).filter(Boolean))];
-const clientStripHtml = clientNames.map((n) => `<li>${esc(n)}</li>`).join('');
+// Client logo marquee ("trusted by" strip): src/data/clients.json, logos are 440x264 WebP tiles.
+// The list is rendered three times so the CSS scroll can loop seamlessly; the copy is hidden from screen readers.
+const clients = fs.existsSync(path.join(SRC, 'data/clients.json')) ? JSON.parse(read('src/data/clients.json')) : [];
+const clientItems = (hidden) => clients.map((c) => `<li${hidden ? ' aria-hidden="true"' : ''}><img src="/${esc(c.logo)}" width="220" height="132" alt="${hidden ? '' : esc(c.name)}" loading="lazy" decoding="async"></li>`).join('');
+const clientStripHtml = clients.length ? clientItems(false) + clientItems(true) + clientItems(true) : '';
 // "Text me" link: opens the visitor's messages app with a starter note (sms: works on iOS + Android)
 const smsHref = config.phoneHref
   ? `sms:${config.phoneHref}?&body=${encodeURIComponent("Hi Nick! I'm interested in video for my business.")}` : '';
