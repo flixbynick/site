@@ -53,3 +53,12 @@
   .sticky-cta__text svg{width:18px;height:18px}
   .sticky-cta__main{flex:1;background:var(--cyan)}
 }
+
+/* /start on phones: a smaller phone so the reels and form come sooner */
+@media (max-width:860px){.page-start .hero__stage{width:min(62vw,250px)}}
+.steps-cta{margin:var(--space-l) 0 0;text-align:center}
+
+/* Hero video: draw the eye to "Tap for sound" while the reel plays muted */
+.phone__sound[aria-pressed="false"]{animation:sound-pulse 2.4s ease-in-out infinite}
+@keyframes sound-pulse{0%,100%{box-shadow:0 0 0 0 rgba(34,188,214,.0)}50%{box-shadow:0 0 0 8px rgba(34,188,214,.35)}}
+@media (prefers-reduced-motion:reduce){.phone__sound{animation:none}}

@@ -220,8 +220,9 @@ Long videos belong on YouTube/Vimeo via `embed`, which loads the player only on 
   Styles live in 09-depth.css. Remove a section's shapes by skipping it in the selector.
 - Everything respects `prefers-reduced-motion`; without JS the page is fully static and visible.
 - Home hero: `.hero__stage` (3D phone + floating chips, tilts with the pointer). With a hero reel,
-  `hero.js` loads it only after the page `load` event, plays it muted on loop, adds a "Tap for sound"
-  toggle, drives the progress bar, and pauses it off screen / in hidden tabs / with reduced motion.
+  `hero.js` loads it only after the page `load` event and tries to play WITH sound; browsers usually
+  block that, so it falls back to muted and unmutes on the visitor's first tap/click anywhere (unless they
+  pressed Mute). Mute / "Tap for sound" toggle, drives the progress bar, and pauses it off screen / in hidden tabs / with reduced motion.
   Ticker band text lives in index.html.
 
 ## Design conventions
