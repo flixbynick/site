@@ -129,7 +129,7 @@ Links are relative (`about.html`), so the site works on any host or sub-folder.
 | `serviceArea`, `areaServed` | Shown on the site / used in LocalBusiness structured data |
 | `services` | Used in structured data (`knowsAbout`) |
 | `email`, `phone`, `phoneHref` | Shown in footer/contact. `phoneHref` = `+19168244276` format |
-| `bookingUrl` | Google Calendar booking page link. Empty = no booking buttons; set = "Book a free 15-minute call" on /contact and "Pick a time to talk" on /thank-you (`data-track="schedule"`) |
+| `bookingUrl` | Google Calendar booking page link. Empty = no booking buttons; set = "Book a free 30-minute call" on /contact and "Pick a time to talk" on /thank-you (`data-track="schedule"`) |
 | `founder`, `founderShortName` | "Nicholas Rodriguez" / "Nick Rodriguez": `founder` in the home page structured data |
 | `instagramUrl`, `instagramHandle`, `facebookUrl` | Footer links + portfolio "Follow" banner |
 | `metaPixelId` | Meta Pixel (dataset) ID from Events Manager. Empty = no pixel code at all |

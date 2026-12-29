@@ -116,3 +116,8 @@
   .quotes::-webkit-scrollbar{display:none}
   .quote-card{flex:0 0 84%;scroll-snap-align:center}
 }
+
+/* "See my reviews on Google" under the testimonials (home only) */
+.quotes__more{margin:2.2rem 0 0;text-align:center}
+.quotes__more a{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;font-weight:600;color:var(--cyan-deep)}
+.quotes__more svg{color:#F4B400}
