@@ -38,7 +38,7 @@ const card = (p, extra = '') => {
 
 const footer = (n) => `<footer class="foot"><span>FlixByNick LLC · ${esc(config.serviceArea)}</span><span>${esc(site)} · ${esc(config.phone)}</span><span>${n} / 3</span></footer>`;
 
-const logos = ['oakmont-kids', 'crossfit-the-way', 'bushnell', 'joyful-living', 'locals-donuts', 'renegade-barber', 'scandia-run', 'soft-wash-pros', 'north-eugene']
+const logos = ['oakmont-kids', 'crossfit-the-way', 'bushnell', 'joyful-living', 'locals-donuts', 'renegade-barber', 'scandia-run', 'soft-wash-pros', 'life-bible-church']
   .map((l) => `<img src="${asset('images/clients/' + l + '.webp')}" alt="">`).join('');
 
 const pickQuotes = quotes.slice(0, 3);
