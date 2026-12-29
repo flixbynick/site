@@ -267,6 +267,12 @@ below its row). The three service pages each have a short `.pkg-terms` price lis
 `src/partials/package-terms.html`. Plan buttons link to `/contact?package=<name>` (or `#form` with
 `data-package` on /start); contact-form.js fills the hidden `package` field and shows "Interested in: …".
 
+## Sales pricing guide (PDF for prospects)
+`sales/make-pricing-guide.js` builds `sales/FlixByNick-Pricing-Guide.pdf` (3 pages, US Letter, branded) from
+`packages.json`, `testimonials.json` and `site.config.json`, so rerun it whenever prices change:
+`node sales/make-pricing-guide.js` (needs Playwright + Chromium; not a site dependency). `sales/` is not deployed.
+Pair-and-save totals are computed (10% off the two prices). It warns if a page overflows.
+
 ## Reel stats (social proof)
 Each portfolio.json item can carry `views` and `likes` (the owner's Instagram numbers). build.js sorts reels by
 views, shows a "14.9K views · 181 likes" pill on cards with 1,000+ views (rounded down), and exposes `{{totalViews}}`
