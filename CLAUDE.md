@@ -250,7 +250,9 @@ Long videos belong on YouTube/Vimeo via `embed`, which loads the player only on 
 ## Packages / pricing
 The one-time package is called **One-Time Shoot** (renamed from "Starter Shoot" so it isn't confused with the
 Starter monthly plan; its id is still `starter-shoot`). The home page "What I do" section ends with a starting-price
-line (`.price-line`) that must match packages.json. Contact, /start and thank-you promise a reply **within 1 business day**.
+line (`.price-line`) that must match packages.json. /packages opens with a "which plan fits?" guide (`.plan-guide`, links to `#pkg-<id>`). Shared terms (1 round of
+revisions, ad spend paid to Meta) live once in package-terms.html, not on each card. Copy style: crisp and specific;
+"scroll-stopping" is used once (home headline) — avoid generic agency claims. Contact, /start and thank-you promise a reply **within 1 business day**.
 Prices and "what's included" live in `src/data/packages.json` (group "monthly" = the 3-card row,
 "other" = Starter Shoot + Ads Only). build.js renders `{{{packagesMonthly}}}`, `{{{packagesOther}}}` (on
 /packages) and `{{{packagesCompact}}}` (tap-to-expand plan tiles on /start; toggle logic in start.js, one open at a time; on desktop the tiles use display:contents so the open panel drops below the row). Terms copy is in

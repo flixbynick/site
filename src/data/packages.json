@@ -5,12 +5,11 @@
     "name": "Starter",
     "price": "$800",
     "unit": "/month",
-    "tagline": "Steady, scroll-stopping content every month.",
+    "tagline": "Fresh, on-brand content every month.",
     "includes": [
       "Half-day on-site shoot each month",
       "4 edited vertical reels with captions and music",
-      "Monthly content plan: what to post and when",
-      "1 round of revisions per reel"
+      "Monthly content plan: what to post and when"
     ],
     "note": "Content only. Add ads anytime by moving up to Growth."
   },
@@ -28,10 +27,8 @@
       "8 edited vertical reels with captions and music",
       "Meta Ads setup and management (Facebook + Instagram)",
       "Ad creative cut from your footage",
-      "Monthly strategy check-in",
-      "1 round of revisions per reel"
-    ],
-    "note": "Ad spend is paid directly to Meta, separate from this fee."
+      "Monthly strategy check-in"
+    ]
   },
   {
     "id": "full",
@@ -45,10 +42,9 @@
       "2 on-site shoot days each month",
       "12–15 edited vertical reels with captions and music",
       "Meta Ads management with ongoing creative testing",
-      "Monthly performance report and strategy call",
-      "1 round of revisions per reel"
+      "Monthly performance report and strategy call"
     ],
-    "note": "Tailored to your business. Ad spend is paid directly to Meta."
+    "note": "Final price depends on scope."
   },
   {
     "id": "starter-shoot",
@@ -62,7 +58,7 @@
       "One on-site shoot, up to 2 hours",
       "3 edited vertical reels (15–45 seconds) with captions and music",
       "Three styles: a promo, behind the scenes and a face-to-camera piece",
-      "1 round of revisions per reel, delivered within 7 days",
+      "Delivered within 7 days",
       "15-minute follow-up call with a plan for what to post"
     ]
   },

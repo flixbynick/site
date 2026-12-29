@@ -33,7 +33,7 @@
 /* "Trusted by" client logo marquee: logos ride by slowly, pause on hover/focus.
    Tiles keep each logo's own background color; the list is tripled in build.js so the loop is seamless. */
 .client-strip{position:relative;z-index:1;padding-block:clamp(1.6rem,1.2rem + 1.5vw,2.4rem);background:#fff;border-bottom:1px solid var(--line);overflow:hidden}
-.ticker + .client-strip,.hero + .client-strip{padding-top:calc(clamp(1.6rem,1.2rem + 1.5vw,2.4rem) + 20px)}
+.hero + .client-strip{padding-top:calc(clamp(1.6rem,1.2rem + 1.5vw,2.4rem) + 20px)}
 .client-strip__label{margin:0 0 1.1rem;text-align:center;font:600 var(--step--1)/1.2 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--slate)}
 .client-strip__viewport{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .client-strip__track{display:flex;width:max-content;gap:clamp(.9rem,.6rem + 1vw,1.4rem);list-style:none;margin:0;padding:.6rem 0 1rem;animation:logo-roll 36s linear infinite}
@@ -181,3 +181,11 @@
 }
 @media (prefers-reduced-motion:reduce){.plan__panel,.plan__inner,.plan__toggle,.plan__head{transition:none}}
 .form__package{margin:0 0 1rem;padding:.7rem 1rem;border-radius:var(--radius-sm);background:#E9F8FB;color:var(--ink);font-size:.95rem}
+
+/* /packages: "which plan fits?" guide above the cards */
+.plan-guide{list-style:none;margin:0 0 2rem;padding:0;display:flex;flex-wrap:wrap;gap:.6rem}
+.plan-guide li{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;padding:.4rem .4rem .4rem 1rem;background:var(--white);border:1px solid rgba(56,58,60,.12);border-radius:999px;font-size:.95rem;color:var(--slate)}
+.plan-guide a{display:inline-flex;align-items:center;min-height:36px;padding:0 .85rem;border-radius:999px;background:var(--charcoal);color:var(--white);font-family:var(--font-display);font-weight:600;text-decoration:none;font-size:.9rem}
+.plan-guide a:hover{background:var(--ink)}
+@media (max-width:640px){.plan-guide{flex-direction:column}.plan-guide li{justify-content:space-between;border-radius:16px}}
+html{scroll-padding-top:110px}

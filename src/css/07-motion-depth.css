@@ -67,14 +67,6 @@ main > .section:first-child{padding-top:calc(84px + var(--space-xl))}
 @keyframes progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (max-width:860px){.hero__stage{width:min(78vw,300px);justify-self:center;margin-top:1rem}.float-chip{font-size:.82rem}}
 
-/* --- Ticker band --- */
-.ticker{background:var(--cyan);color:var(--ink);transform:rotate(-1.6deg) scale(1.03);margin-block:-28px;position:relative;z-index:2;box-shadow:0 8px 0 var(--pink);overflow:hidden}
-.ticker__track{display:flex;width:max-content;animation:marquee 32s linear infinite}
-.ticker ul{display:flex;flex:none;gap:0;margin:0;padding:1rem 0;list-style:none}
-.ticker li{display:flex;align-items:center;gap:1.6rem;padding-right:1.6rem;font:700 clamp(1rem,.9rem + .5vw,1.35rem)/1 var(--font-display);white-space:nowrap}
-.ticker li::after{content:"";width:12px;height:12px;background:var(--ink);transform:rotate(45deg);border-radius:2px}
-@keyframes marquee{to{transform:translateX(-50%)}}
-.ticker + .section{padding-top:calc(var(--space-xl) + 28px)}
 
 /* --- Cards with depth + tilt --- */
 .card,.form-card,.ig-follow{border-radius:var(--radius)}
@@ -139,7 +131,7 @@ main > .section:first-child{padding-top:calc(84px + var(--space-xl))}
 .card.reveal.is-in{transition:opacity .6s var(--ease-out) var(--reveal-delay,0ms),transform .9s var(--ease-spring) var(--reveal-delay,0ms),box-shadow .4s ease}
 
 @media (prefers-reduced-motion:reduce){
-  .phone,.float-chip,.ticker__track,.phone__bar::after{animation:none}
+  .phone,.float-chip,.phone__bar::after{animation:none}
   .phone{transform:rotateY(-12deg) rotateX(4deg)}
 }
 
