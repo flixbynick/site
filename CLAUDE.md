@@ -130,6 +130,7 @@ Links are relative (`about.html`), so the site works on any host or sub-folder.
 | `services` | Used in structured data (`knowsAbout`) |
 | `email`, `phone`, `phoneHref` | Shown in footer/contact. `phoneHref` = `+19168244276` format |
 | `bookingUrl` | Google Calendar booking page link. Empty = no booking buttons; set = "Book a free 30-minute call" on /contact and "Pick a time to talk" on /thank-you (`data-track="schedule"`) |
+| `googleReviewsUrl` | Empty for now (only a handful of reviews). When set, a "See my reviews on Google" link shows under the home testimonials (not on /start). Profile link: `https://www.google.com/search?q=FlixByNick+LLC&stick=H4sIAAAAAAAA_-NgU1I1qDAzTjaxNDBLS0wzNDJLS7a0MqhITkkySLZIMktJNUhLNks1XMTK55aTWeFU6ZeZnK3g4-MMADPX8Fs6AAAA` |
 | `founder`, `founderShortName` | "Nicholas Rodriguez" / "Nick Rodriguez": `founder` in the home page structured data |
 | `instagramUrl`, `instagramHandle`, `facebookUrl` | Footer links + portfolio "Follow" banner |
 | `metaPixelId` | Meta Pixel (dataset) ID from Events Manager. Empty = no pixel code at all |

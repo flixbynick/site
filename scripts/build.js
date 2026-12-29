@@ -255,6 +255,7 @@ for (const file of pages) {
     // landing: true in front matter = ad landing page (logo + one CTA, no menu)
     landing: meta.landing === 'true',
     fullNav: meta.landing !== 'true',
+    showGoogleReviews: meta.landing !== 'true' && !!config.googleReviewsUrl,
     cssHref: `/assets/site.css?v=${cssVersion}`,
     scriptTags: scripts.map((s) => `<script src="/assets/js/${s}.js?v=${jsVersions[s]}" defer></script>`).join('\n'),
     portfolioGrid: portfolio.map(cardHtml).join('\n'),
