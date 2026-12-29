@@ -38,7 +38,7 @@ const card = (p, extra = '') => {
 
 const footer = (n) => `<footer class="foot"><span>FlixByNick LLC · ${esc(config.serviceArea)}</span><span>${esc(site)} · ${esc(config.phone)}</span><span>${n} / 3</span></footer>`;
 
-const logos = ['oakmont-kids', 'crossfit-the-way', 'bushnell', 'joyful-living', 'locals-donuts', 'renegade-barber']
+const logos = ['oakmont-kids', 'crossfit-the-way', 'bushnell', 'joyful-living', 'locals-donuts', 'renegade-barber', 'scandia-run', 'soft-wash-pros', 'north-eugene']
   .map((l) => `<img src="${asset('images/clients/' + l + '.webp')}" alt="">`).join('');
 
 const pickQuotes = quotes.slice(0, 3);
@@ -155,7 +155,7 @@ h2{font-size:21pt;line-height:1.1;font-weight:700;letter-spacing:-.01em}
 .quote cite{margin-top:auto;padding-top:.08in;font-style:normal;font-size:8pt}
 .quote cite b{display:block;font-family:Lexend,sans-serif;color:var(--ink)}
 .quote cite span{color:var(--slate)}
-.logos{display:grid;grid-template-columns:repeat(6,1fr);gap:.1in;margin-top:.08in;width:66%}
+.logos{display:grid;grid-template-columns:repeat(9,1fr);gap:.08in;margin-top:.08in}
 .logos img{width:100%;aspect-ratio:440/264;object-fit:cover;border-radius:8px}
 .cta{margin:.2in .6in 0;border-radius:16px;background:radial-gradient(3.5in 2in at 100% 0%,rgba(34,188,214,.3),transparent 65%),linear-gradient(160deg,#3d3f42,#2a2c2e);color:#fff;
   padding:.22in .28in;display:grid;grid-template-columns:1.4fr 1fr;gap:.25in;align-items:center;box-shadow:7px 8px 0 var(--pink)}
