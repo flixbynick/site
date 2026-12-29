@@ -115,14 +115,16 @@
 
 /* /start plan tiles. Tiles never move: each <li> is display:contents, so heads sit in a heads row and the
    open plan's details drop down in the row beneath it (one open at a time, toggled in start.js).
-   Phones: monthly plans 3 across (row 1, details row 2), Starter Shoot + Ads Only 2 across (row 3, details row 4).
-   Desktop: all five heads in row 1, details row 2. */
+   Two labeled rows of three on every screen: content plans (label row 1, heads row 2, details row 3),
+   then ads plans + Full service (label row 4, heads row 5, details row 6). */
 .plans{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:.55rem;row-gap:0}
 .plan{display:contents}
-.plan__head{position:relative;grid-row:1;grid-column:span 2;display:flex;flex-direction:column;align-items:flex-start;gap:.25rem;width:100%;min-height:118px;
+.plans__label{grid-column:1/-1;grid-row:1;margin:0 0 .75rem;font:700 .74rem/1.2 var(--font-display);letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}
+.plans__label--row2{grid-row:4;margin-top:1.5rem}
+.plan__head{position:relative;grid-row:2;grid-column:span 2;display:flex;flex-direction:column;align-items:flex-start;gap:.25rem;width:100%;min-height:118px;
   padding:1rem .8rem .9rem;border:1px solid rgba(56,58,60,.10);border-radius:16px;background:#fff;color:var(--ink);text-align:left;cursor:pointer;font:inherit;
   box-shadow:0 14px 30px -22px rgba(31,32,34,.4);transition:box-shadow .3s ease,transform .5s var(--ease-spring)}
-.plan--side .plan__head{grid-row:3;grid-column:span 3;margin-top:.6rem;min-height:100px}
+.plan--row2 .plan__head{grid-row:5}
 .plan__head:hover{transform:translateY(-3px);box-shadow:6px 7px 0 var(--cyan),0 18px 34px -22px rgba(31,32,34,.45)}
 .plan.is-open .plan__head{transform:translateY(-3px);box-shadow:6px 7px 0 var(--pink),0 18px 34px -22px rgba(31,32,34,.45)}
 .plan__head:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
@@ -139,8 +141,8 @@
 .plan__head[aria-expanded="true"] .plan__toggle{background:var(--cyan);color:var(--ink);transform:rotate(180deg)}
 .plan__head[aria-expanded="true"] .plan__toggle::after{rotate:0deg}
 /* details panel: animated open/close; closed panels are hidden + inert so they never block clicks */
-.plan__panel{grid-row:2;grid-column:1/-1;display:grid;grid-template-rows:0fr;visibility:hidden;pointer-events:none;transition:grid-template-rows .4s ease,visibility 0s linear .4s}
-.plan--side .plan__panel{grid-row:4}
+.plan__panel{grid-row:3;grid-column:1/-1;display:grid;grid-template-rows:0fr;visibility:hidden;pointer-events:none;transition:grid-template-rows .4s ease,visibility 0s linear .4s}
+.plan--row2 .plan__panel{grid-row:6}
 .plan.is-open .plan__panel{grid-template-rows:1fr;visibility:visible;pointer-events:auto;transition-delay:0s}
 .plan__inner{overflow:hidden;min-height:0;padding:0 1.1rem;border-radius:16px;opacity:0;transition:opacity .25s ease}
 .plan.is-open .plan__inner{opacity:1;margin-top:.9rem;padding:1.2rem 1.2rem 1.3rem;background:#fff;border:1px solid rgba(56,58,60,.10);
@@ -158,16 +160,15 @@
 .plan--featured .plan__price small,.plan--featured .plan__note{color:var(--on-dark-muted)}
 .plan--featured .plan__tagline,.plan--featured .plan__list{color:var(--white)}
 .plan--featured .plan__toggle{background:rgba(255,255,255,.12)}
-/* Starter Shoot + Ads Only: soft pink outline and glow, their own group */
+/* Ads plans: soft pink outline and glow, their own group */
 .plan--side .plan__head,.plan--side.is-open .plan__inner{border:1.5px solid rgba(237,109,160,.55);background:linear-gradient(180deg,#fff,#FFF6FA)}
 .plan--side .plan__head{box-shadow:0 0 0 4px rgba(237,109,160,.10),0 10px 30px -12px rgba(237,109,160,.55)}
 .plan--side .plan__head:hover,.plan--side.is-open .plan__head{box-shadow:0 0 0 4px rgba(237,109,160,.10),6px 7px 0 var(--pink)}
 .plan--side .plan__toggle{background:#FCE4EE}
 .plans__terms{margin:1rem 0 0;font-size:var(--step--1);color:var(--slate)}
 @media (min-width:760px){
-  .plans{grid-template-columns:repeat(5,minmax(0,1fr));column-gap:.75rem}
-  .plan__head,.plan--side .plan__head{grid-row:1;grid-column:auto;margin-top:0;min-height:150px;padding:1.1rem 1.1rem 1rem}
-  .plan__panel,.plan--side .plan__panel{grid-row:2}
+  .plans{column-gap:.9rem}
+  .plan__head{min-height:150px;padding:1.1rem 1.1rem 1rem}
   .plan__name{font-size:1.02rem}
   .plan__price{font-size:1.45rem}
   .plan__price small:not(.plan__from){display:inline;margin-left:.2rem}
@@ -189,3 +190,13 @@
 .plan-guide a:hover{background:var(--ink)}
 @media (max-width:640px){.plan-guide{flex-direction:column}.plan-guide li{justify-content:space-between;border-radius:16px}}
 html{scroll-padding-top:110px}
+
+/* /packages: "Pair and save" card next to Full service */
+.pair-card{display:flex;flex-direction:column;gap:.6rem;padding:clamp(1.4rem,1.1rem + 1vw,2rem);border-radius:20px;border:1.5px dashed rgba(18,124,143,.45);background:linear-gradient(180deg,#F2FBFD,#fff)}
+.pair-card h3{margin:0;font-size:var(--step-1)}
+.pair-card p{margin:0;color:var(--slate)}
+.pair-card ul{list-style:none;margin:.4rem 0 .6rem;padding:0;display:grid;gap:.5rem}
+.pair-card li{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.7rem .9rem;border-radius:12px;background:var(--white);border:1px solid rgba(56,58,60,.10)}
+.pair-card li strong{font-family:var(--font-display)}
+.pair-card .btn{margin-top:auto;align-self:flex-start}
+.plan-guide a + a{margin-left:-.15rem}

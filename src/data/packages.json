@@ -1,57 +1,10 @@
 [
   {
-    "id": "starter",
-    "group": "monthly",
-    "name": "Starter",
-    "price": "$800",
-    "unit": "/month",
-    "tagline": "Fresh, on-brand content every month.",
-    "includes": [
-      "Half-day on-site shoot each month",
-      "4 edited vertical reels with captions and music",
-      "Monthly content plan: what to post and when"
-    ],
-    "note": "Content only. Add ads anytime by moving up to Growth."
-  },
-  {
-    "id": "growth",
-    "group": "monthly",
-    "name": "Growth",
-    "badge": "Most popular",
-    "featured": true,
-    "price": "$2,500",
-    "unit": "/month",
-    "tagline": "Content and Meta Ads working together to bring in customers.",
-    "includes": [
-      "Full-day on-site shoot each month",
-      "8 edited vertical reels with captions and music",
-      "Meta Ads setup and management (Facebook + Instagram)",
-      "Ad creative cut from your footage",
-      "Monthly strategy check-in"
-    ]
-  },
-  {
-    "id": "full",
-    "group": "monthly",
-    "name": "Full service",
-    "from": true,
-    "price": "$5,000",
-    "unit": "/month",
-    "tagline": "For businesses ready to show up everywhere, every week.",
-    "includes": [
-      "2 on-site shoot days each month",
-      "12–15 edited vertical reels with captions and music",
-      "Meta Ads management with ongoing creative testing",
-      "Monthly performance report and strategy call"
-    ],
-    "note": "Final price depends on scope."
-  },
-  {
     "id": "starter-shoot",
-    "group": "other",
+    "group": "content",
     "name": "One-Time Shoot",
     "eyebrow": "Try it first",
-    "price": "$650",
+    "price": "$750",
     "unit": "one-time",
     "tagline": "The easiest way to try working together. No commitment.",
     "includes": [
@@ -60,12 +13,46 @@
       "Three styles: a promo, behind the scenes and a face-to-camera piece",
       "Delivered within 7 days",
       "15-minute follow-up call with a plan for what to post"
-    ]
+    ],
+    "note": "For first-time clients. Start a monthly plan within 30 days and get $200 off your first month."
   },
   {
-    "id": "ads-only",
-    "group": "other",
-    "name": "Ads Only",
+    "id": "starter",
+    "group": "content",
+    "name": "Starter",
+    "price": "$1,100",
+    "unit": "/month",
+    "tagline": "Fresh, on-brand content every month.",
+    "includes": [
+      "Half-day on-site shoot each month",
+      "4 edited vertical reels with captions and music",
+      "Monthly content plan: what to post and when"
+    ],
+    "note": "Want posting done for you? Growth includes it."
+  },
+  {
+    "id": "growth",
+    "group": "content",
+    "name": "Growth",
+    "badge": "Most popular",
+    "featured": true,
+    "price": "$2,000",
+    "unit": "/month",
+    "tagline": "Twice the content, posted for you.",
+    "includes": [
+      "Full-day on-site shoot each month",
+      "8 edited vertical reels with captions and music",
+      "Posting and scheduling on Instagram and Facebook, with captions and hashtags",
+      "Monthly content plan",
+      "Monthly performance report and 30-minute strategy call",
+      "Priority shoot dates and 5-day delivery"
+    ],
+    "note": "Add an ads plan and save 10%."
+  },
+  {
+    "id": "ads-essentials",
+    "group": "ads",
+    "name": "Ads Essentials",
     "eyebrow": "Already have content?",
     "price": "$750",
     "unit": "/month",
@@ -77,6 +64,40 @@
       "Weekly monitoring and optimization",
       "Monthly report in plain language"
     ],
-    "note": "You provide 3–4 new photos or videos each month. Recommended ad spend: $500+/month, paid directly to Meta."
+    "note": "You provide 3–4 new photos or videos each month. Recommended ad spend: $500+/month."
+  },
+  {
+    "id": "ads-premium",
+    "group": "ads",
+    "name": "Ads Premium",
+    "eyebrow": "Ads, done for you",
+    "price": "$1,750",
+    "unit": "/month",
+    "setup": "Full setup included",
+    "tagline": "I film, edit and run your ads, start to finish.",
+    "includes": [
+      "Full Meta Ads setup: Pixel, tracking, audiences and campaigns",
+      "One short on-site shoot each month (up to 2 hours)",
+      "4 new ad videos a month, with ad copy",
+      "Weekly optimization and testing of new ads",
+      "Monthly report and strategy call"
+    ],
+    "note": "Recommended ad spend: $500+/month."
+  },
+  {
+    "id": "full",
+    "group": "full",
+    "name": "Full service",
+    "from": true,
+    "price": "$5,000",
+    "unit": "/month",
+    "tagline": "For businesses ready to show up everywhere, every week.",
+    "includes": [
+      "Everything in Growth and Ads Premium",
+      "2 on-site shoot days each month",
+      "12–15 edited vertical reels",
+      "Meta Ads management with ongoing creative testing"
+    ],
+    "note": "Final price depends on scope."
   }
 ]

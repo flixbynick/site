@@ -67,7 +67,7 @@ flixbynick-site/
 │   │   ├── 05-header-footer.css
 │   │   ├── 06-pages.css      ← page-specific sections (hero, contact layout, …)
 │   │   ├── 07-motion-depth.css ← redesign layer: spring easing, shadows, 3D tilt, extruded text,
-│   │   │                        floating header, hero phone stage, ticker, CTA card, scroll reveal
+│   │   │                        floating header, hero phone stage, CTA card, scroll reveal
 │   │   ├── 08-atmosphere.css ← background depth: film grain, cyan/pink stage lights, perspective
 │   │   │                        grid floor (heroes, CTA), dot texture + light tints on white sections.
 │   │   │                        Tune strength with the --atmo-* tokens at the top
@@ -233,7 +233,6 @@ Long videos belong on YouTube/Vimeo via `embed`, which loads the player only on 
   `hero.js` loads it only after the page `load` event and tries to play WITH sound; browsers usually
   block that, so it falls back to muted and unmutes on the visitor's first tap/click anywhere (unless they
   pressed Mute). Mute / "Tap for sound" toggle, drives the progress bar, and pauses it off screen / in hidden tabs / with reduced motion.
-  Ticker band text lives in index.html.
 
 ## Design conventions
 - Colors only via the tokens in `01-tokens.css` (from the brand color chart). Cyan/pink are
@@ -253,9 +252,14 @@ Starter monthly plan; its id is still `starter-shoot`). The home page "What I do
 line (`.price-line`) that must match packages.json. /packages opens with a "which plan fits?" guide (`.plan-guide`, links to `#pkg-<id>`). Shared terms (1 round of
 revisions, ad spend paid to Meta) live once in package-terms.html, not on each card. Copy style: crisp and specific;
 "scroll-stopping" is used once (home headline) — avoid generic agency claims. Contact, /start and thank-you promise a reply **within 1 business day**.
-Prices and "what's included" live in `src/data/packages.json` (group "monthly" = the 3-card row,
-"other" = Starter Shoot + Ads Only). build.js renders `{{{packagesMonthly}}}`, `{{{packagesOther}}}` (on
-/packages) and `{{{packagesCompact}}}` (tap-to-expand plan tiles on /start; toggle logic in start.js, one open at a time; on desktop the tiles use display:contents so the open panel drops below the row). Terms copy is in
+Prices and "what's included" live in `src/data/packages.json`, in three groups: **content** (One-Time Shoot $750
+for first-time clients, Starter $1,100, Growth $2,000 "Most popular": posting, report + call, priority; no photos),
+**ads** (Ads Essentials $750 + $450 setup, Ads Premium $1,750 setup included, 4 ad videos/month; pink outline), and
+**full** (Full service from $5,000 = everything in Growth + Ads Premium). Pairing any content + ads plan saves 10%
+(the "Pair and save" card on /packages and the fine print; example totals there must match the prices). build.js renders
+`{{{packagesContent}}}`, `{{{packagesAds}}}`, `{{{packagesFull}}}` (on /packages) and `{{{packagesCompact}}}` (tap-to-expand
+plan tiles on /start in two labeled rows of three; toggle logic in start.js, one open at a time; the open panel drops
+below its row). The three service pages each have a short `.pkg-terms` price list that must match too. Terms copy is in
 `src/partials/package-terms.html`. Plan buttons link to `/contact?package=<name>` (or `#form` with
 `data-package` on /start); contact-form.js fills the hidden `package` field and shows "Interested in: …".
 
