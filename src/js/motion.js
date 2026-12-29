@@ -51,7 +51,7 @@
     return '<span class="deco__play"></span>';
   }
   var decoItems = [];
-  document.querySelectorAll('main > .section:not(.cta-band), main > .page-hero').forEach(function (sec, n) {
+  document.querySelectorAll('main > .section:not(.cta-band):not(.section--elite), main > .page-hero').forEach(function (sec, n) {
     if (sec.querySelector('.deco')) return;
     var layout = sec.classList.contains('page-hero') ? [['play', 'r', 18, 0.15, 'sm-hide']] : LAYOUTS[n % LAYOUTS.length];
     var wrap = document.createElement('div');

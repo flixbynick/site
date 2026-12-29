@@ -14,6 +14,10 @@
   --pink-deep:#B83C72;  /* pink text on white (5.4:1) */
   --on-dark-muted:#C9CCD0; /* secondary text on charcoal */
   --charcoal-2:#2E3032; /* slightly deeper dark surface */
+  --gold:#D9B45A;       /* Full service only: premium black-and-gold look */
+  --gold-light:#F3DC9A;
+  --gold-deep:#A87C2A;
+  --gold-muted:#C9C1AE; /* secondary text on the black Full service surfaces */
 
   --font-display:"Lexend",ui-sans-serif,system-ui,sans-serif;
   --font-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;

@@ -187,7 +187,8 @@ const totalViewsLabel = totalViews >= 10000 ? `${Math.floor(totalViews / 10000) 
 // Packages / pricing: src/data/packages.json → full cards (/packages) and a compact list (/start).
 const packages = fs.existsSync(path.join(SRC, 'data/packages.json')) ? JSON.parse(read('src/data/packages.json')) : [];
 function packageCard(p) {
-  const cls = ['pkg', p.featured ? 'pkg--featured' : '', p.group === 'ads' ? 'pkg--side' : ''].filter(Boolean).join(' ');
+  const cls = ['pkg', p.featured ? 'pkg--featured' : '', p.highlight ? 'pkg--highlight' : '', p.elite ? 'pkg--elite' : '', p.group === 'ads' ? 'pkg--side' : ''].filter(Boolean).join(' ');
+  const btn = p.elite ? 'btn--gold' : p.highlight ? 'btn--pink' : p.featured ? 'btn--primary' : 'btn--ghost';
   return `<article class="${cls}" id="pkg-${esc(p.id)}"${p.group !== 'ads' ? ' data-tilt="4"' : ''}>
   ${p.badge ? `<span class="pkg__badge">${esc(p.badge)}</span>` : ''}${p.eyebrow ? `<p class="eyebrow">${esc(p.eyebrow)}</p>` : ''}
   <h3 class="pkg__name">${esc(p.name)}</h3>
@@ -196,7 +197,7 @@ function packageCard(p) {
   <p class="pkg__tagline">${esc(p.tagline)}</p>
   <ul class="pkg__list">${p.includes.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
   ${p.note ? `<p class="pkg__note">${esc(p.note)}</p>` : ''}
-  <a class="btn ${p.featured ? 'btn--primary' : 'btn--ghost'} pkg__cta" href="/contact?package=${encodeURIComponent(p.name)}" data-package="${esc(p.name)}">${p.id === 'starter-shoot' ? 'Book a One-Time Shoot' : `Talk about ${esc(p.name)}`}</a>
+  <a class="btn ${btn} pkg__cta" href="/contact?package=${encodeURIComponent(p.name)}" data-package="${esc(p.name)}">${p.id === 'starter-shoot' ? 'Book a One-Time Shoot' : `Talk about ${esc(p.name)}`}</a>
 </article>`;
 }
 // /packages: three groups — content plans, ads plans, and Full service (both).
@@ -206,7 +207,7 @@ const packagesAds = pkgGroup('ads');
 const packagesFull = pkgGroup('full');
 // /start: tap-to-expand plan tiles in two labeled rows of three: content plans, then ads plans + Full service.
 // Each row is a label, the tile heads, then the open panel (see .plans in 10-landing.css).
-const planTile = (p) => `<li class="plan${p.featured ? ' plan--featured' : ''}${p.group === 'ads' ? ' plan--side' : ''}${p.group !== 'content' ? ' plan--row2' : ''}">
+const planTile = (p) => `<li class="plan${p.featured ? ' plan--featured' : ''}${p.highlight ? ' plan--highlight' : ''}${p.elite ? ' plan--elite' : ''}${p.group === 'ads' ? ' plan--side' : ''}${p.group !== 'content' ? ' plan--row2' : ''}">
   <button class="plan__head" type="button" aria-expanded="false" aria-controls="plan-${esc(p.id)}">
     ${p.badge ? `<span class="plan__badge">${esc(p.badge)}</span>` : ''}
     <span class="plan__name">${esc(p.name)}</span>
@@ -219,7 +220,7 @@ const planTile = (p) => `<li class="plan${p.featured ? ' plan--featured' : ''}${
       <p class="plan__tagline">${esc(p.tagline)}</p>
       <ul class="plan__list">${p.includes.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
       ${p.note ? `<p class="plan__note">${esc(p.note)}</p>` : ''}
-      <a class="btn btn--primary btn--sm plan__cta" href="#form" data-package="${esc(p.name)}" tabindex="-1">Choose ${esc(p.name)}</a>
+      <a class="btn ${p.elite ? 'btn--gold' : p.highlight ? 'btn--pink' : 'btn--primary'} btn--sm plan__cta" href="#form" data-package="${esc(p.name)}" tabindex="-1">Choose ${esc(p.name)}</a>
     </div>
   </div>
 </li>`;

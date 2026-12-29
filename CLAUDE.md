@@ -255,7 +255,11 @@ revisions, ad spend paid to Meta) live once in package-terms.html, not on each c
 Prices and "what's included" live in `src/data/packages.json`, in three groups: **content** (One-Time Shoot $750
 for first-time clients, Starter $1,100, Growth $2,000 "Most popular": posting, report + call, priority; no photos),
 **ads** (Ads Essentials $750 + $450 setup, Ads Premium $1,750 setup included, 4 ad videos/month; pink outline), and
-**full** (Full service from $5,000 = everything in Growth + Ads Premium). Pairing any content + ads plan saves 10%
+**full** (Full service from $5,000 = everything in Growth + Ads Premium).
+Ads Premium is the push plan: `"highlight": true` gives it a pink "Recommended" badge (gentle pulse), pink extrusion and a
+pink button (`.pkg--highlight`, `.plan--highlight`, `.btn--pink`). Full service is the elite plan: `"elite": true` gives it a
+black-and-gold look (`.pkg--elite`, `.plan--elite`, `.btn--gold`, `--gold*` tokens, used ONLY for Full service), and its
+/packages section is `.section--elite` (black, no floating shapes). The meta-ads price list uses `.pkg-terms__hi` / `__elite`. Pairing any content + ads plan saves 10%
 (the "Pair and save" card on /packages and the fine print; example totals there must match the prices). build.js renders
 `{{{packagesContent}}}`, `{{{packagesAds}}}`, `{{{packagesFull}}}` (on /packages) and `{{{packagesCompact}}}` (tap-to-expand
 plan tiles on /start in two labeled rows of three; toggle logic in start.js, one open at a time; the open panel drops
