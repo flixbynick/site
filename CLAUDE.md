@@ -115,7 +115,9 @@ In pages and partials:
 - `{{#if key}} … {{/if}}`: output only if the key is truthy. **Can't be nested.**
 
 Add a page: create `src/pages/<slug>.html` with front matter, then add a link to
-`partials/header.html` (use `{{{nav.<slug>}}}` on the `<a>` for the active state) and/or `footer.html`.
+`partials/header.html` (use `{{{nav.<slug>}}}` on the `<a>` for the active state; hyphens in the slug become
+underscores, e.g. `{{{nav.meta_ads}}}`) and/or `footer.html`. The header has a **Services** dropdown (`.nav-group`, toggle
+in site.js, hover-open on desktop) holding the three service pages; "Home" shows only in the mobile menu.
 Links are relative (`about.html`), so the site works on any host or sub-folder.
 
 ## site.config.json
@@ -127,6 +129,8 @@ Links are relative (`about.html`), so the site works on any host or sub-folder.
 | `serviceArea`, `areaServed` | Shown on the site / used in LocalBusiness structured data |
 | `services` | Used in structured data (`knowsAbout`) |
 | `email`, `phone`, `phoneHref` | Shown in footer/contact. `phoneHref` = `+19168244276` format |
+| `bookingUrl` | Google Calendar booking page link. Empty = no booking buttons; set = "Book a free 15-minute call" on /contact and "Pick a time to talk" on /thank-you (`data-track="schedule"`) |
+| `founder`, `founderShortName` | "Nicholas Rodriguez" / "Nick Rodriguez": `founder` in the home page structured data |
 | `instagramUrl`, `instagramHandle`, `facebookUrl` | Footer links + portfolio "Follow" banner |
 | `metaPixelId` | Meta Pixel (dataset) ID from Events Manager. Empty = no pixel code at all |
 | `formEndpoint` | URL the contact form POSTs to (Web3Forms `https://api.web3forms.com/submit`, a Formspree form URL, a Zapier/Make webhook…). Empty = form shows phone/email instead |
@@ -206,7 +210,7 @@ Long videos belong on YouTube/Vimeo via `embed`, which loads the player only on 
 ## Placeholders still to fill
 - `site.config.json`: facebookUrl (optional). Form: Web3Forms, emails leads to flixbynick@gmail.com
 - `src/data/portfolio.json`: real projects
-- `src/pages/privacy.html`: review the starter policy, then remove its `.todo` line
+- `src/pages/privacy.html`: effective date added Dec 29, 2026; have it reviewed before relying on it
 - Hero reel (phone on the home page): the reel goes in automatically when `public/videos/hero.mp4`
   exists. Make it from any vertical clip with `scripts/prepare-hero-video.sh <clip.mp4> [poster-second]`
   (needs ffmpeg). It writes a 720×1280 web-optimized MP4 (aim for ≤ 3 MB, ~15–30 s) plus
@@ -243,6 +247,9 @@ Long videos belong on YouTube/Vimeo via `embed`, which loads the player only on 
   width/height attributes and `loading="lazy"` below the fold.
 
 ## Packages / pricing
+The one-time package is called **One-Time Shoot** (renamed from "Starter Shoot" so it isn't confused with the
+Starter monthly plan; its id is still `starter-shoot`). The home page "What I do" section ends with a starting-price
+line (`.price-line`) that must match packages.json. Contact, /start and thank-you promise a reply **within 1 business day**.
 Prices and "what's included" live in `src/data/packages.json` (group "monthly" = the 3-card row,
 "other" = Starter Shoot + Ads Only). build.js renders `{{{packagesMonthly}}}`, `{{{packagesOther}}}` (on
 /packages) and `{{{packagesCompact}}}` (tap-to-expand plan tiles on /start; toggle logic in start.js, one open at a time; on desktop the tiles use display:contents so the open panel drops below the row). Terms copy is in

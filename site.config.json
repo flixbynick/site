@@ -17,11 +17,14 @@
   "email": "flixbynick@gmail.com",
   "phone": "(916) 824-4276",
   "phoneHref": "+19168244276",
+  "bookingUrl": "",
   "instagramUrl": "https://www.instagram.com/flixbynick_/",
   "instagramHandle": "@flixbynick_",
   "facebookUrl": "",
   "metaPixelId": "1790002405397470",
   "formEndpoint": "https://api.web3forms.com/submit",
   "legalName": "FlixByNick LLC",
+  "founder": "Nicholas Rodriguez",
+  "founderShortName": "Nick Rodriguez",
   "formAccessKey": "f20108d3-8988-4da2-8909-1c7f64647df2"
 }

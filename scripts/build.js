@@ -132,6 +132,7 @@ function localBusinessJsonLd() {
     address: { '@type': 'PostalAddress', addressLocality: 'Eugene', addressRegion: 'OR', addressCountry: 'US' },
     areaServed: (config.areaServed || []).map((name) => ({ '@type': 'Place', name })),
     knowsAbout: config.services || undefined,
+    founder: config.founder ? { '@type': 'Person', name: config.founder, alternateName: config.founderShortName || undefined } : undefined,
     sameAs: [config.instagramUrl, config.facebookUrl].filter(Boolean),
   };
   // '<' escaped so the JSON can never close the <script> tag
@@ -195,7 +196,7 @@ function packageCard(p) {
   <p class="pkg__tagline">${esc(p.tagline)}</p>
   <ul class="pkg__list">${p.includes.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
   ${p.note ? `<p class="pkg__note">${esc(p.note)}</p>` : ''}
-  <a class="btn ${p.featured ? 'btn--primary' : 'btn--ghost'} pkg__cta" href="/contact?package=${encodeURIComponent(p.name)}" data-package="${esc(p.name)}">${p.group === 'other' && p.id === 'starter-shoot' ? 'Book a Starter Shoot' : `Talk about ${esc(p.name)}`}</a>
+  <a class="btn ${p.featured ? 'btn--primary' : 'btn--ghost'} pkg__cta" href="/contact?package=${encodeURIComponent(p.name)}" data-package="${esc(p.name)}">${p.group === 'other' && p.id === 'starter-shoot' ? 'Book a One-Time Shoot' : `Talk about ${esc(p.name)}`}</a>
 </article>`;
 }
 const packagesMonthly = packages.filter((p) => p.group === 'monthly').map(packageCard).join('\n');
@@ -250,7 +251,7 @@ for (const file of pages) {
     ...config,
     year: new Date().getFullYear(),
     page: { ...meta, slug, file, canonical: config.siteUrl ? `${config.siteUrl.replace(/\/$/, '')}/${slug === 'index' ? '' : slug}` : '' },
-    nav: { [slug]: ' aria-current="page"' },
+    nav: { [slug.replace(/-/g, '_')]: ' aria-current="page"' },
     // landing: true in front matter = ad landing page (logo + one CTA, no menu)
     landing: meta.landing === 'true',
     fullNav: meta.landing !== 'true',

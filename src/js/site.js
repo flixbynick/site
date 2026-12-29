@@ -15,6 +15,30 @@
     });
   }
 
+  // Services submenu: click/tap to open (desktop also opens on hover via CSS)
+  var groups = document.querySelectorAll('.nav-group');
+  function setGroup(g, open) {
+    g.classList.toggle('is-open', open);
+    g.querySelector('.nav-group__toggle').setAttribute('aria-expanded', String(open));
+  }
+  groups.forEach(function (g) {
+    g.querySelector('.nav-group__toggle').addEventListener('click', function () {
+      setGroup(g, !g.classList.contains('is-open'));
+    });
+    g.addEventListener('focusout', function (e) {
+      if (!g.contains(e.relatedTarget)) setGroup(g, false);
+    });
+  });
+  document.addEventListener('click', function (e) {
+    groups.forEach(function (g) { if (!g.contains(e.target)) setGroup(g, false); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    groups.forEach(function (g) {
+      if (g.classList.contains('is-open')) { setGroup(g, false); g.querySelector('.nav-group__toggle').focus(); }
+    });
+  });
+
   // Attribution: remember where a visitor came from (Meta ad, UTM links) for 30 days,
   // so a lead who lands on Home and later fills the Contact form still carries the ad data.
   var KEY = 'fbn_attribution';

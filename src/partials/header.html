@@ -9,7 +9,15 @@
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <ul>
-        <li><a href="/"{{{nav.index}}}>Home</a></li>
+        <li class="nav-home"><a href="/"{{{nav.index}}}>Home</a></li>
+        <li class="nav-group">
+          <button class="nav-group__toggle" type="button" aria-expanded="false" aria-controls="nav-services">Services<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <ul class="nav-sub" id="nav-services">
+            <li><a href="/videography"{{{nav.videography}}}>Videography</a></li>
+            <li><a href="/meta-ads"{{{nav.meta_ads}}}>Meta Ads</a></li>
+            <li><a href="/social-media-marketing"{{{nav.social_media_marketing}}}>Social Media Marketing</a></li>
+          </ul>
+        </li>
         <li><a href="/portfolio"{{{nav.portfolio}}}>Portfolio</a></li>
         <li><a href="/packages"{{{nav.packages}}}>Packages</a></li>
         <li><a href="/about"{{{nav.about}}}>About</a></li>

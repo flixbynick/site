@@ -8,7 +8,11 @@ scripts: lead
   <div class="container center-block">
     <p class="eyebrow">Got it</p>
     <h1 style="font-size:var(--step-3)">Thanks, your details are on the way.</h1>
-    <p class="lead" style="color:var(--slate)">I'll call or text you personally to talk through your goals. In the meantime, take a look at some recent work.</p>
-    <a class="btn btn--primary" href="/portfolio">See the portfolio</a>
+    <p class="lead" style="color:var(--slate)">I'll call or text you personally within 1 business day to talk through your goals. In the meantime, take a look at some recent work.</p>
+    <div class="direct-actions" style="justify-content:center">
+      <a class="btn btn--primary" href="/portfolio">See the portfolio</a>
+      {{#if bookingUrl}}<a class="btn btn--ghost" href="{{bookingUrl}}" target="_blank" rel="noopener" data-track="schedule">Pick a time to talk</a>{{/if}}
+    </div>
+    <p style="margin-top:1.25rem;color:var(--slate)">Can't wait? <a href="{{smsHref}}" data-track="text">Text me</a> or call <a href="tel:{{phoneHref}}" data-track="call">{{phone}}</a>.</p>
   </div>
 </section>
